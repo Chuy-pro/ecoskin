@@ -3,7 +3,7 @@
 @section('content')
 <style>
     .dashboard-container {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: var(--color-cream);
         min-height: calc(100vh - 76px);
         padding: 3rem 0;
         margin: -1.5rem -0.75rem 0;
@@ -27,13 +27,13 @@
     .welcome-icon {
         width: 70px;
         height: 70px;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        border-radius: 15px;
+        background: var(--color-forest);
+        border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
         margin-right: 1.5rem;
-        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        box-shadow: 0 5px 15px rgba(88, 98, 74, 0.25);
     }
 
     .welcome-icon i {
@@ -43,14 +43,15 @@
 
     .welcome-text h2 {
         margin: 0;
-        color: #2d3748;
-        font-weight: 700;
-        font-size: 1.8rem;
+        color: var(--color-charcoal);
+        font-family: 'Cormorant Garamond', serif;
+        font-weight: 600;
+        font-size: 2rem;
     }
 
     .welcome-text p {
         margin: 0.5rem 0 0;
-        color: #718096;
+        color: var(--color-sage);
         font-size: 1rem;
     }
 
@@ -74,7 +75,7 @@
         left: 1rem;
         top: 50%;
         transform: translateY(-50%);
-        color: #667eea;
+        color: var(--color-sage);
         font-size: 1.25rem;
         pointer-events: none;
     }
@@ -90,8 +91,8 @@
 
     .search-input:focus {
         outline: none;
-        border-color: #667eea;
-        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.15);
+        border-color: var(--color-sage);
+        box-shadow: 0 0 0 0.2rem rgba(162, 165, 141, 0.2);
     }
 
     .clear-search {
@@ -134,21 +135,25 @@
     }
 
     .search-results strong {
-        color: #ffd700;
+        color: var(--color-tan);
     }
 
     .section-title {
-        color: white;
-        font-size: 1.5rem;
+        color: var(--color-charcoal);
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.8rem;
         font-weight: 600;
         margin-bottom: 1.5rem;
         display: flex;
         align-items: center;
+        border-bottom: 1px solid rgba(162, 165, 141, 0.4);
+        padding-bottom: 0.75rem;
     }
 
     .section-title i {
         margin-right: 0.75rem;
-        font-size: 1.8rem;
+        font-size: 1.6rem;
+        color: var(--color-tan);
     }
 
     .product-card {
@@ -170,7 +175,7 @@
 
     .product-image {
         height: 220px;
-        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        background: linear-gradient(135deg, var(--color-cream) 0%, #d8ddd2 100%);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -202,9 +207,10 @@
     }
 
     .product-title {
-        font-size: 1.25rem;
+        font-size: 1.15rem;
         font-weight: 600;
-        color: #2d3748;
+        font-family: 'Cormorant Garamond', serif;
+        color: var(--color-charcoal);
         margin-bottom: 0.75rem;
         display: -webkit-box;
         -webkit-line-clamp: 2;
@@ -213,8 +219,8 @@
     }
 
     .product-description {
-        color: #718096;
-        font-size: 0.95rem;
+        color: var(--color-sage);
+        font-size: 0.9rem;
         margin-bottom: 1rem;
         display: -webkit-box;
         -webkit-line-clamp: 3;
@@ -238,32 +244,31 @@
     }
 
     .price-tag {
-        font-size: 1.5rem;
-        font-weight: 700;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
+        font-size: 1.4rem;
+        font-weight: 600;
+        font-family: 'Cormorant Garamond', serif;
+        color: var(--color-forest);
     }
 
     .price-label {
-        font-size: 0.75rem;
-        color: #a0aec0;
+        font-size: 0.7rem;
+        color: var(--color-sage);
         text-transform: uppercase;
-        letter-spacing: 0.5px;
+        letter-spacing: 1px;
     }
 
     /* Botón Agregar al Carrito */
     .btn-add-cart {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: var(--color-forest);
         border: none;
-        border-radius: 10px;
+        border-radius: 8px;
         padding: 0.75rem 1rem;
-        font-weight: 600;
-        color: white;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: var(--color-cream);
         width: 100%;
         transition: all 0.3s ease;
-        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        box-shadow: 0 4px 12px rgba(88, 98, 74, 0.25);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -280,7 +285,7 @@
         width: 0;
         height: 0;
         border-radius: 50%;
-        background: rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.15);
         transform: translate(-50%, -50%);
         transition: width 0.6s, height 0.6s;
     }
@@ -292,9 +297,9 @@
 
     .btn-add-cart:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
-        background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
-        color: white;
+        box-shadow: 0 6px 16px rgba(88, 98, 74, 0.35);
+        background: var(--color-charcoal);
+        color: var(--color-cream);
     }
 
     .btn-add-cart:active {
@@ -307,12 +312,12 @@
     }
 
     .btn-add-cart:hover i {
-        transform: scale(1.2) rotate(10deg);
+        transform: scale(1.15) rotate(8deg);
     }
 
     .btn-add-cart.added {
-        background: linear-gradient(135deg, #48bb78 0%, #38a169 100%) !important;
-        box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4) !important;
+        background: var(--color-sage) !important;
+        box-shadow: 0 4px 15px rgba(162, 165, 141, 0.4) !important;
     }
 
     .btn-add-cart.added i {
@@ -337,7 +342,7 @@
     .empty-state-icon {
         width: 100px;
         height: 100px;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: var(--color-forest);
         border-radius: 50%;
         display: flex;
         align-items: center;
@@ -347,35 +352,39 @@
 
     .empty-state-icon i {
         font-size: 3rem;
-        color: white;
+        color: var(--color-cream);
     }
 
     .empty-state h4 {
-        color: #2d3748;
+        color: var(--color-charcoal);
+        font-family: 'Cormorant Garamond', serif;
         font-weight: 600;
+        font-size: 1.5rem;
         margin-bottom: 0.75rem;
     }
 
     .empty-state p {
-        color: #718096;
+        color: var(--color-sage);
         margin: 0 0 1rem 0;
     }
 
     .btn-clear-search {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: var(--color-forest);
         border: none;
-        border-radius: 10px;
+        border-radius: 8px;
         padding: 0.75rem 2rem;
-        font-weight: 600;
-        color: white;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: var(--color-cream);
         transition: all 0.3s ease;
-        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        box-shadow: 0 4px 12px rgba(88, 98, 74, 0.25);
     }
 
     .btn-clear-search:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
-        color: white;
+        box-shadow: 0 6px 16px rgba(88, 98, 74, 0.35);
+        color: var(--color-cream);
+        background: var(--color-charcoal);
     }
 
     .stats-container {
@@ -413,33 +422,271 @@
     }
 
     .stat-icon.purple {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: var(--color-forest);
     }
 
     .stat-icon.pink {
-        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        background: var(--color-tan);
     }
 
     .stat-icon.blue {
-        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        background: var(--color-sage);
     }
 
     .stat-content h3 {
         margin: 0;
         font-size: 1.75rem;
-        font-weight: 700;
-        color: #2d3748;
+        font-weight: 600;
+        font-family: 'Cormorant Garamond', serif;
+        color: var(--color-charcoal);
     }
 
     .stat-content p {
         margin: 0.25rem 0 0;
-        font-size: 0.9rem;
-        color: #718096;
+        font-size: 0.85rem;
+        color: var(--color-sage);
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        font-size: 0.75rem;
     }
 
     /* Contenedor de paginación */
     .pagination-wrapper {
         padding: 1rem 0;
+    }
+
+    /* ============ NOSOTROS ============ */
+    .nosotros-section {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        padding: 2.5rem 2rem;
+        margin-bottom: 2rem;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .nosotros-section::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, var(--color-forest), var(--color-tan), var(--color-sage));
+    }
+
+    .nosotros-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .nosotros-badge {
+        display: inline-block;
+        background: var(--color-forest);
+        color: var(--color-cream);
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 0.35rem 1rem;
+        border-radius: 50px;
+        margin-bottom: 0.75rem;
+    }
+
+    .nosotros-title {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 2.2rem;
+        font-weight: 600;
+        color: var(--color-charcoal);
+        margin: 0 0 0.5rem;
+    }
+
+    .nosotros-subtitle {
+        color: var(--color-sage);
+        font-size: 1rem;
+        margin: 0;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .team-card {
+        text-align: center;
+        padding: 1.5rem 1rem;
+        border-radius: 16px;
+        background: var(--color-cream);
+        transition: all 0.3s ease;
+        border: 1px solid rgba(162,165,141,0.2);
+    }
+
+    .team-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgba(88,98,74,0.15);
+        background: white;
+    }
+
+    .team-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        margin: 0 auto 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        color: white;
+        font-family: 'Cormorant Garamond', serif;
+        font-weight: 600;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+
+    .team-avatar.av1 { background: linear-gradient(135deg, var(--color-forest), #3d4935); }
+    .team-avatar.av2 { background: linear-gradient(135deg, var(--color-tan), #9c7d57); }
+    .team-avatar.av3 { background: linear-gradient(135deg, var(--color-sage), #7a7d6c); }
+    .team-avatar.av4 { background: linear-gradient(135deg, #7a9e7e, #557a5a); }
+    .team-avatar.av5 { background: linear-gradient(135deg, #c4956a, #a0724a); }
+
+    .team-name {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: var(--color-charcoal);
+        margin-bottom: 0.25rem;
+    }
+
+    .team-role {
+        font-size: 0.8rem;
+        color: var(--color-sage);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin: 0;
+    }
+
+    .nosotros-story {
+        background: linear-gradient(135deg, var(--color-cream), #d8ddd2);
+        border-radius: 16px;
+        padding: 2rem;
+        margin-top: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .nosotros-story-icon {
+        width: 60px;
+        height: 60px;
+        flex-shrink: 0;
+        background: var(--color-forest);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.75rem;
+    }
+
+    .nosotros-story-text h4 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--color-charcoal);
+        margin-bottom: 0.5rem;
+    }
+
+    .nosotros-story-text p {
+        color: var(--color-sage);
+        font-size: 0.9rem;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    /* ============ CATEGORY FILTERS ============ */
+    .filter-label {
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.2rem;
+        color: var(--color-charcoal);
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+    }
+
+    .filter-label i {
+        color: var(--color-sage);
+        font-size: 1.2rem;
+    }
+
+    .category-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 1.25rem;
+        justify-content: center;
+    }
+
+    .cat-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.45rem 1rem;
+        border-radius: 50px;
+        border: 2px solid rgba(162,165,141,0.35);
+        background: white;
+        color: var(--color-charcoal);
+        font-size: 0.88rem;
+        font-weight: 500;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.25s ease;
+    }
+
+    .cat-btn:hover {
+        border-color: var(--color-forest);
+        background: var(--color-cream);
+        color: var(--color-forest);
+        transform: translateY(-2px);
+        text-decoration: none;
+    }
+
+    .cat-btn.active {
+        background: var(--color-forest);
+        border-color: var(--color-forest);
+        color: white;
+        box-shadow: 0 4px 12px rgba(88,98,74,0.3);
+    }
+
+    .cat-btn .cat-count {
+        background: rgba(255,255,255,0.25);
+        border-radius: 50px;
+        padding: 0.1rem 0.45rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .cat-btn:not(.active) .cat-count {
+        background: var(--color-cream);
+        color: var(--color-sage);
+    }
+
+    /* Category badge on product card */
+    .product-category-badge {
+        position: absolute;
+        top: 0.75rem;
+        right: 0.75rem;
+        background: rgba(88,98,74,0.85);
+        color: white;
+        font-size: 0.7rem;
+        font-weight: 500;
+        padding: 0.2rem 0.6rem;
+        border-radius: 50px;
+        letter-spacing: 0.05em;
+        backdrop-filter: blur(4px);
     }
 
     @media (max-width: 768px) {
@@ -490,7 +737,9 @@
             @endif
         </div>
 
+
         <!-- Search Bar -->
+
         <div class="search-card">
             <form method="GET" action="{{ route('home') }}" id="searchForm">
                 <div class="search-wrapper">
@@ -511,6 +760,31 @@
                     Escribe para buscar productos en tiempo real
                 </div>
             </form>
+
+            <!-- Category Filter Buttons -->
+            <div class="filter-label">
+                <i class="bi bi-tags me-1"></i> Categorías:
+            </div>
+            <div class="category-filters">
+                <a href="{{ route('home', array_merge(request()->except('category', 'page'), ['search' => $search])) }}"
+                   class="cat-btn {{ !$category ? 'active' : '' }}">
+                    <i class="bi bi-grid-fill"></i> Todos
+                    <span class="cat-count">{{ $totalProducts }}</span>
+                </a>
+                @foreach($categories as $key => $label)
+                    <a href="{{ route('home', array_merge(request()->except('category', 'page'), ['search' => $search, 'category' => $key])) }}"
+                       class="cat-btn {{ $category === $key ? 'active' : '' }}">
+                        @if($key === 'balsamos') <i class="bi bi-droplet-fill"></i>
+                        @elseif($key === 'mascarillas_polvo') <i class="bi bi-stars"></i>
+                        @elseif($key === 'cremas_faciales') <i class="bi bi-heart-fill"></i>
+                        @elseif($key === 'cremas_corporales') <i class="bi bi-person-fill"></i>
+                        @elseif($key === 'jabones') <i class="bi bi-flower1"></i>
+                        @endif
+                        {{ $label }}
+                        <span class="cat-count">{{ $categoryCounts[$key] ?? 0 }}</span>
+                    </a>
+                @endforeach
+            </div>
         </div>
 
         <!-- Search Results -->
@@ -557,7 +831,15 @@
         <!-- Products Section -->
         <div class="section-title">
             <i class="bi bi-bag-check-fill"></i>
-            <span>{{ $search ? 'Resultados de Búsqueda' : 'Catálogo de Productos' }}</span>
+            <span>
+                @if($search)
+                    Resultados de Búsqueda
+                @elseif($category)
+                    {{ $categories[$category] ?? 'Productos' }}
+                @else
+                    Catálogo de Productos
+                @endif
+            </span>
         </div>
 
         @if($products->count() > 0)
@@ -571,6 +853,11 @@
                                 @else
                                     <i class="bi bi-image no-image"></i>
                                 @endif
+                                @if($product->category)
+                                    <span class="product-category-badge">
+                                        {{ $categories[$product->category] ?? $product->category }}
+                                    </span>
+                                @endif
                             </div>
                             <div class="product-body">
                                 <h5 class="product-title">{{ $product->name }}</h5>
@@ -581,11 +868,20 @@
                                             <div class="price-label">Precio</div>
                                             <div class="price-tag">${{ number_format($product->price, 2) }}</div>
                                         </div>
+                                        <div class="text-end">
+                                            @if($product->stock > 0)
+                                                <div class="price-label">Disponible</div>
+                                                <div class="stock-count text-success fw-bold">{{ $product->stock }} unidades</div>
+                                            @else
+                                                <div class="badge bg-danger">Agotado</div>
+                                            @endif
+                                        </div>
                                     </div>
-                                    <button class="btn btn-add-cart" id="addToCartBtn-{{ $product->id }}"
-                                            onclick="addToCartWithFeedback(this, {{ $product->id }}, '{{ addslashes($product->name) }}', {{ $product->price }}, '{{ $product->hasImage() ? $product->image_url : '' }}')">
-                                        <i class="bi bi-cart-plus-fill"></i>
-                                        <span>Agregar al Carrito</span>
+                                    <button class="eco-card__btn-cart"
+                                            {{ $product->stock <= 0 ? 'disabled' : '' }}
+                                            onclick="addToCartWithFeedback(this, {{ $product->id }}, '{{ addslashes($product->name) }}', {{ $product->price }}, '{{ $product->hasImage() ? $product->image_url : '' }}', {{ $product->stock }})">
+                                        <i class="bi {{ $product->stock > 0 ? 'bi-cart-plus-fill' : 'bi-slash-circle' }}"></i>
+                                        <span>{{ $product->stock > 0 ? 'Agregar' : 'Sin Stock' }}</span>
                                     </button>
                                 </div>
                             </div>
@@ -652,31 +948,48 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // FUNCIÓN MEJORADA PARA AGREGAR AL CARRITO CON FEEDBACK VISUAL
-function addToCartWithFeedback(button, productId, productName, productPrice, productImage) {
+function addToCartWithFeedback(button, productId, productName, productPrice, productImage, stock) {
     const originalContent = button.innerHTML;
     const originalClass = button.className;
 
-    button.disabled = true;
-    button.innerHTML = '<i class="bi bi-arrow-repeat"></i><span>Agregando...</span>';
-    button.style.opacity = '0.8';
+    try {
+        button.disabled = true;
+        button.innerHTML = '<i class="bi bi-arrow-repeat"></i><span>Agregando...</span>';
+        button.style.opacity = '0.8';
 
-    const result = addToCart(productId, productName, productPrice, productImage);
+        console.log('Agregando al carrito:', {productId, productName, productPrice, stock});
+        
+        const result = addToCart(productId, productName, productPrice, productImage, stock);
 
-    if (result !== false) {
-        setTimeout(() => {
-            button.className = originalClass + ' added';
-            button.innerHTML = '<i class="bi bi-check-circle-fill"></i><span>¡Agregado!</span>';
-            button.style.opacity = '1';
-
-            createCartParticles(button);
-
+        if (result !== false) {
             setTimeout(() => {
-                button.innerHTML = originalContent;
-                button.className = originalClass;
-                button.disabled = false;
-            }, 2000);
-        }, 300);
-    } else {
+                button.className = originalClass + ' added';
+                button.innerHTML = '<i class="bi bi-check-circle-fill"></i><span>¡Agregado!</span>';
+                button.style.opacity = '1';
+
+                if (typeof createCartParticles === 'function') {
+                    try {
+                        createCartParticles(button);
+                    } catch (e) {
+                        console.error('Error en partículas:', e);
+                    }
+                }
+
+                setTimeout(() => {
+                    button.innerHTML = originalContent;
+                    button.className = originalClass;
+                    button.disabled = false;
+                    button.style.opacity = '1';
+                }, 2000);
+            }, 300);
+        } else {
+            console.warn('addToCart devolvió false');
+            button.innerHTML = originalContent;
+            button.disabled = false;
+            button.style.opacity = '1';
+        }
+    } catch (error) {
+        console.error('Error al agregar al carrito:', error);
         button.innerHTML = originalContent;
         button.disabled = false;
         button.style.opacity = '1';
@@ -686,7 +999,7 @@ function addToCartWithFeedback(button, productId, productName, productPrice, pro
 // Función para crear efecto de partículas
 function createCartParticles(button) {
     const rect = button.getBoundingClientRect();
-    const colors = ['#667eea', '#764ba2', '#48bb78', '#38a169'];
+    const colors = ['#58624A', '#BA9B72', '#A2A58D', '#2D2D26'];
 
     for (let i = 0; i < 6; i++) {
         const particle = document.createElement('div');

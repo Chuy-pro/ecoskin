@@ -31,24 +31,31 @@ class ProductController extends Controller
         $query = Product::query();
 
         // Búsqueda en toda la base de datos
-        if ($request->has('search') && !empty($request->input('search'))) {
-            $search = $request->input('search');
+        $search = $request->input('search', '');
+        if (!empty($search)) {
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('description', 'like', "%{$search}%")
-                  ->orWhere('price', 'like', "%{$search}%");
+                    ->orWhere('description', 'like', "%{$search}%")
+                    ->orWhere('price', 'like', "%{$search}%");
             });
+        }
+
+        // Filtro por categoría
+        $category = $request->input('category', '');
+        if (!empty($category)) {
+            $query->where('category', $category);
         }
 
         // Obtener productos con paginación (20 por página)
         $products = $query->orderBy('created_at', 'desc')->paginate(20);
 
-        // Mantener parámetros de búsqueda en paginación
+        // Mantener parámetros de búsqueda y categoría en paginación
         $products->appends($request->all());
 
         return view('welcome-simple', [
             'products' => $products,
-            'search' => $request->input('search', ''),
+            'search' => $search,
+            'category' => $category,
         ]);
     }
 
@@ -97,6 +104,7 @@ class ProductController extends Controller
                 "name" => "required|string|max:40",
                 "price" => "required|numeric|min:1|max:9999999",
                 "description" => "required|string",
+                "category" => "nullable|string|in:balsamos,mascarillas_polvo,cremas_faciales,cremas_corporales,jabones",
                 "image" => "nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:5120",
             ]);
 
@@ -135,6 +143,7 @@ class ProductController extends Controller
                     'name' => $validated['name'],
                     'price' => $validated['price'],
                     'description' => $validated['description'],
+                    'category' => $validated['category'] ?? null,
                 ]);
 
                 // Procesar imagen para producto nuevo

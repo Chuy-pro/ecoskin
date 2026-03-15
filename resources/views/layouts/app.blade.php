@@ -11,7 +11,7 @@
 
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
@@ -20,23 +20,42 @@
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
 
     <style>
-        /* Estilos generales */
-        body {
-            font-family: 'Nunito', sans-serif;
-            background: #f5f7fa;
+        /* ====================================================
+           PALETA EcoSkin
+           #E6EADD - crema claro (fondo)
+           #BA9B72 - tostado/dorado (acento cálido)
+           #A2A58D - sage gris (acento neutro)
+           #58624A - verde bosque (primario)
+           #2D2D26 - carbón oscuro (navbar/footer/texto)
+        ==================================================== */
+        :root {
+            --color-cream: #E6EADD;
+            --color-tan: #BA9B72;
+            --color-sage: #A2A58D;
+            --color-forest: #58624A;
+            --color-charcoal: #2D2D26;
         }
 
-        /* Navbar moderna */
+        /* Estilos generales */
+        body {
+            font-family: 'Jost', sans-serif;
+            background: var(--color-cream);
+            color: var(--color-charcoal);
+        }
+
+        /* Navbar */
         .navbar-custom {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-            padding: 0.75rem 0;
+            background: var(--color-charcoal);
+            box-shadow: 0 2px 16px rgba(45, 45, 38, 0.18);
+            padding: 0.85rem 0;
         }
 
         .navbar-brand {
-            font-weight: 700;
-            font-size: 1.5rem;
-            color: white !important;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: 1.6rem;
+            letter-spacing: 0.04em;
+            color: var(--color-cream) !important;
             display: flex;
             align-items: center;
             gap: 0.75rem;
@@ -44,49 +63,51 @@
         }
 
         .navbar-brand:hover {
-            transform: translateY(-2px);
+            color: var(--color-tan) !important;
         }
 
         .navbar-brand-icon {
-            width: 45px;
-            height: 45px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: var(--color-forest);
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
         }
 
         .navbar-brand-icon i {
-            font-size: 1.5rem;
+            font-size: 1.3rem;
+            color: var(--color-cream);
         }
 
         .navbar-toggler {
-            border: 2px solid rgba(255, 255, 255, 0.3);
+            border: 1.5px solid rgba(230, 234, 221, 0.4);
             padding: 0.5rem 0.75rem;
-            border-radius: 8px;
+            border-radius: 6px;
         }
 
         .navbar-toggler:focus {
-            box-shadow: 0 0 0 0.2rem rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 0 0.15rem rgba(186, 155, 114, 0.4);
         }
 
         .navbar-toggler-icon {
-            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28230, 234, 221, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
         }
 
         .navbar-nav .nav-link {
-            color: white !important;
-            font-weight: 500;
+            color: var(--color-cream) !important;
+            font-weight: 400;
+            letter-spacing: 0.03em;
             padding: 0.5rem 1rem;
-            border-radius: 8px;
+            border-radius: 6px;
             transition: all 0.3s ease;
-            margin: 0 0.25rem;
+            margin: 0 0.2rem;
         }
 
         .navbar-nav .nav-link:hover {
-            background: rgba(255, 255, 255, 0.15);
+            color: var(--color-tan) !important;
+            background: rgba(186, 155, 114, 0.12);
         }
 
         /* Carrito de compras */
@@ -99,7 +120,7 @@
         }
 
         #cartIcon:hover {
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(186, 155, 114, 0.15);
             transform: scale(1.05);
         }
 
@@ -112,7 +133,9 @@
             align-items: center;
             justify-content: center;
             font-weight: 700;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            background: var(--color-tan) !important;
+            border: none;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
             animation: cartBounce 0.5s ease;
         }
 
@@ -124,29 +147,31 @@
         /* Modal del carrito */
         .modal-content {
             border: none;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(45, 45, 38, 0.2);
         }
 
         .list-group-item {
             transition: all 0.3s ease;
+            border-color: #e8ebe2;
         }
 
         .list-group-item:hover {
-            transform: translateX(5px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transform: translateX(4px);
+            box-shadow: 0 4px 12px rgba(88, 98, 74, 0.1);
         }
 
         /* User Dropdown */
         .user-dropdown {
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 12px;
+            background: rgba(230, 234, 221, 0.12);
+            border-radius: 8px;
             padding: 0.25rem 0.75rem;
             transition: all 0.3s ease;
-            border: 2px solid rgba(255, 255, 255, 0.2);
+            border: 1.5px solid rgba(186, 155, 114, 0.3);
         }
 
         .user-dropdown:hover {
-            background: rgba(255, 255, 255, 0.25);
+            background: rgba(186, 155, 114, 0.15);
         }
 
         .navbar-nav .nav-link.dropdown-toggle {
@@ -156,33 +181,41 @@
         }
 
         .dropdown-menu {
-            border-radius: 12px;
-            border: none;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
-            padding: 0.75rem;
+            border-radius: 10px;
+            border: 1px solid rgba(162, 165, 141, 0.2);
+            box-shadow: 0 12px 40px rgba(45, 45, 38, 0.12);
+            padding: 0.5rem;
             margin-top: 0.5rem;
             min-width: 200px;
+            background: #fff;
         }
 
         .dropdown-item {
-            border-radius: 8px;
-            padding: 0.75rem 1rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
+            border-radius: 6px;
+            padding: 0.7rem 1rem;
+            font-weight: 400;
+            color: var(--color-charcoal);
+            transition: all 0.25s ease;
             display: flex;
             align-items: center;
             gap: 0.75rem;
+            font-size: 0.95rem;
         }
 
         .dropdown-item i {
-            font-size: 1.1rem;
-            width: 20px;
+            font-size: 1rem;
+            width: 18px;
+            color: var(--color-sage);
         }
 
         .dropdown-item:hover {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            transform: translateX(5px);
+            background: var(--color-cream);
+            color: var(--color-forest);
+            transform: translateX(3px);
+        }
+
+        .dropdown-item:hover i {
+            color: var(--color-tan);
         }
 
         /* Main content */
@@ -192,50 +225,51 @@
 
         /* Footer */
         footer {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 1.5rem 0;
+            background: var(--color-charcoal);
+            color: var(--color-cream);
+            padding: 1.75rem 0;
             margin-top: auto;
         }
 
         footer p {
             margin: 0;
-            opacity: 0.9;
-            font-size: 0.95rem;
+            opacity: 0.85;
+            font-size: 0.9rem;
+            letter-spacing: 0.02em;
         }
 
         footer a {
-            color: white;
+            color: var(--color-tan);
             text-decoration: none;
             transition: all 0.3s ease;
         }
 
         footer a:hover {
-            opacity: 0.8;
+            color: var(--color-cream);
         }
 
         /* Scrollbar personalizado */
         ::-webkit-scrollbar {
-            width: 10px;
+            width: 8px;
         }
 
         ::-webkit-scrollbar-track {
-            background: #f1f1f1;
+            background: var(--color-cream);
         }
 
         ::-webkit-scrollbar-thumb {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 5px;
+            background: var(--color-sage);
+            border-radius: 4px;
         }
 
         ::-webkit-scrollbar-thumb:hover {
-            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            background: var(--color-forest);
         }
 
         /* Responsive */
         @media (max-width: 768px) {
             .navbar-brand {
-                font-size: 1.25rem;
+                font-size: 1.3rem;
             }
 
             .user-dropdown {
@@ -248,6 +282,37 @@
 
     <!-- Page-specific styles -->
     @stack('styles')
+
+    <script>
+        // Inyectar ID de usuario para el carrito globalmente
+        window.userId = @auth {{ Auth::id() }} @else null @endauth;
+
+        // SISTEMA DE CARRITO GLOBAL
+        function getCartKey() {
+            return 'cart_' + (window.userId || 'guest');
+        }
+
+        function getCart() {
+            const key = getCartKey();
+            const cart = localStorage.getItem(key);
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        function saveCart(cart) {
+            const key = getCartKey();
+            localStorage.setItem(key, JSON.stringify(cart));
+            
+            // Actualizar contadores si existen las funciones
+            if (typeof updateCartCount === 'function') updateCartCount();
+            if (typeof renderCart === 'function') renderCart();
+            if (typeof cp_renderPage === 'function') cp_renderPage(); // Para la página de carrito
+            
+            // Sincronizar con servidor si está logueado
+            if (window.userId && typeof syncCartToServer === 'function') {
+                syncCartToServer(cart);
+            }
+        }
+    </script>
 </head>
 <body>
     <div id="app">
@@ -266,7 +331,25 @@
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <!-- Left Side Of Navbar -->
                     <ul class="navbar-nav me-auto">
-
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('nosotros') }}">
+                                <i class="bi bi-people me-1"></i> Nosotros
+                            </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownProducts" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-bag me-1"></i> Productos
+                            </a>
+                            <ul class="dropdown-menu border-0 shadow-sm" aria-labelledby="navbarDropdownProducts">
+                                <li><a class="dropdown-item" href="{{ url('/') }}?category=balsamos"><i class="bi bi-droplet-half me-2"></i>Bálsamos</a></li>
+                                <li><a class="dropdown-item" href="{{ url('/') }}?category=mascarillas_polvo"><i class="bi bi-stars me-2"></i>Mascarillas</a></li>
+                                <li><a class="dropdown-item" href="{{ url('/') }}?category=cremas_faciales"><i class="bi bi-brightness-high me-2"></i>Cremas Faciales</a></li>
+                                <li><a class="dropdown-item" href="{{ url('/') }}?category=cremas_corporales"><i class="bi bi-heart-pulse me-2"></i>Cremas Corporales</a></li>
+                                <li><a class="dropdown-item" href="{{ url('/') }}?category=jabones"><i class="bi bi-gem me-2"></i>Jabones</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="{{ url('/') }}#productos"><i class="bi bi-grid-fill me-2"></i>Ver Todo</a></li>
+                            </ul>
+                        </li>
                     </ul>
 
                     <!-- Right Side Of Navbar -->
@@ -316,10 +399,16 @@
                                         <i class="bi bi-house-door"></i>
                                         <span>Inicio</span>
                                     </a>
-                                    <a class="dropdown-item" href="{{ route('products.index') }}">
-                                        <i class="bi bi-box-seam"></i>
-                                        <span>Productos</span>
+                                    <a class="dropdown-item" href="{{ route('profile') }}">
+                                        <i class="bi bi-person-bounding-box"></i>
+                                        <span>Mi Perfil</span>
                                     </a>
+                                    @role('admin')
+                                    <a class="dropdown-item" href="{{ route('admin.dashboard') }}">
+                                        <i class="bi bi-speedometer2"></i>
+                                        <span>Panel Admin</span>
+                                    </a>
+                                    @endrole
                                     <div class="dropdown-divider"></div>
                                     <a class="dropdown-item" href="{{ route('logout') }}">
                                         <i class="bi bi-box-arrow-left"></i>
@@ -345,7 +434,7 @@
         <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-scrollable modal-lg">
                 <div class="modal-content" style="border-radius: 15px; border: none;">
-                    <div class="modal-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 15px 15px 0 0;">
+                    <div class="modal-header" style="background: var(--color-charcoal); color: var(--color-cream); border-radius: 16px 16px 0 0;">
                         <h5 class="modal-title" id="cartModalLabel">
                             <i class="bi bi-cart3 me-2"></i>Mi Carrito de Compras
                         </h5>
@@ -357,16 +446,16 @@
                             <p class="mt-3 text-muted">Tu carrito está vacío</p>
                         </div>
                     </div>
-                    <div class="modal-footer" style="background: #f8f9fa;">
+                    <div class="modal-footer" style="background: var(--color-cream);">
                         <div class="w-100">
                             <div class="d-flex justify-content-between align-items-center mb-3">
                                 <h5 class="mb-0">Total:</h5>
-                                <h4 class="mb-0" id="cartTotal" style="color: #667eea; font-weight: 700;">$0.00</h4>
+                                <h4 class="mb-0" id="cartTotal" style="color: var(--color-forest); font-weight: 600; font-family: 'Cormorant Garamond', serif; font-size: 1.6rem;">$0.00</h4>
                             </div>
-                            <button type="button" class="btn btn-secondary w-100 mb-2" data-bs-dismiss="modal">
+                            <button type="button" class="btn w-100 mb-2" style="background: var(--color-cream); color: var(--color-charcoal); border: 1.5px solid var(--color-sage); font-weight: 500; letter-spacing: 0.03em;" data-bs-dismiss="modal">
                                 <i class="bi bi-arrow-left me-2"></i>Seguir Comprando
                             </button>
-                            <button type="button" class="btn w-100" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;" onclick="checkout()">
+                            <button type="button" class="btn w-100" style="background: var(--color-forest); color: var(--color-cream); border: none; font-weight: 500; letter-spacing: 0.05em; transition: background 0.3s;" onmouseover="this.style.background='var(--color-charcoal)'" onmouseout="this.style.background='var(--color-forest)'" onclick="checkout()">
                                 <i class="bi bi-credit-card me-2"></i>Proceder al Pago
                             </button>
                         </div>
@@ -385,6 +474,7 @@
         </footer>
     </div>
     @stack('scripts')
+    
 
     <script>
         $(document).ready(function() {
@@ -408,31 +498,39 @@
             updateCartCount();
         });
 
-        // SISTEMA DE CARRITO
-        function getCart() {
-            const cart = localStorage.getItem('cart');
-            return cart ? JSON.parse(cart) : [];
+        @auth
+        function syncCartToServer(cart) {
+            if (!window.jQuery) return; // Esperar a jQuery
+            $.ajax({
+                url: "{{ route('cart.sync') }}",
+                method: "POST",
+                data: {
+                    _token: "{{ csrf_token() }}",
+                    items: cart
+                },
+                success: function(response) {
+                    console.log("Cart synced");
+                }
+            });
         }
-
-        function saveCart(cart) {
-            localStorage.setItem('cart', JSON.stringify(cart));
-            updateCartCount();
-        }
+        @endauth
 
         function updateCartCount() {
             const cart = getCart();
             const count = cart.reduce((sum, item) => sum + item.quantity, 0);
             const badge = document.getElementById('cartCount');
 
-            if (count > 0) {
-                badge.textContent = count;
-                badge.style.display = 'block';
-            } else {
-                badge.style.display = 'none';
+            if (badge) {
+                if (count > 0) {
+                    badge.textContent = count;
+                    badge.style.display = 'block';
+                } else {
+                    badge.style.display = 'none';
+                }
             }
         }
 
-        function addToCart(productId, productName, productPrice, productImage = null) {
+        function addToCart(productId, productName, productPrice, productImage = null, stock = 999) {
             @guest
                 // Si no está logueado, redirigir al login
                 if (confirm('Debes iniciar sesión para agregar productos al carrito. ¿Deseas ir al login?')) {
@@ -442,17 +540,28 @@
             @endguest
 
             const cart = getCart();
-            const existingItem = cart.find(item => item.id === productId);
+            const existingItem = cart.find(item => item.id == productId);
 
             if (existingItem) {
+                if (existingItem.quantity + 1 > stock) {
+                    showToastNotification('Lo sentimos, no hay más stock disponible para este producto.', 'error');
+                    return false;
+                }
                 existingItem.quantity += 1;
+                // Actualizar stock por si ha cambiado
+                existingItem.stock = stock;
             } else {
+                if (1 > stock) {
+                    showToastNotification('Lo sentimos, este producto está agotado.', 'error');
+                    return false;
+                }
                 cart.push({
                     id: productId,
                     name: productName,
                     price: parseFloat(productPrice),
                     quantity: 1,
-                    image: productImage
+                    image: productImage,
+                    stock: stock
                 });
             }
 
@@ -471,9 +580,14 @@
 
         function updateQuantity(productId, change) {
             const cart = getCart();
-            const item = cart.find(item => item.id === productId);
+            const item = cart.find(item => item.id == productId);
 
             if (item) {
+                if (change > 0 && item.quantity + change > (item.stock || 999)) {
+                    showToastNotification('No hay más stock disponible.', 'error');
+                    return;
+                }
+                
                 item.quantity += change;
                 if (item.quantity <= 0) {
                     removeFromCart(productId);
@@ -529,7 +643,7 @@
                             </button>
                         </div>
                         <div class="text-end" style="min-width: 80px;">
-                            <div class="fw-bold" style="color: #667eea;">$${itemTotal.toFixed(2)}</div>
+                            <div class="fw-bold" style="color: var(--color-forest); font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;">$${itemTotal.toFixed(2)}</div>
                             <button class="btn btn-sm btn-link text-danger p-0" onclick="removeFromCart(${item.id})" style="font-size: 0.85rem;">
                                 <i class="bi bi-trash"></i> Eliminar
                             </button>
@@ -562,7 +676,7 @@
 
         function showToastNotification(message, type = 'success') {
             const icon = type === 'success' ? 'cart-check-fill' : type === 'error' ? 'x-circle-fill' : 'info-circle-fill';
-            const bgColor = type === 'success' ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' : type === 'error' ? 'linear-gradient(135deg, #f56565 0%, #e53e3e 100%)' : 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)';
+            const bgColor = type === 'success' ? 'var(--color-forest)' : type === 'error' ? '#b04a3a' : 'var(--color-sage)';
 
             const toastHtml = `
                 <div class="toast-custom align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true"

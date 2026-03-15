@@ -3,7 +3,7 @@
     <style>
         /* Container principal */
         .form-container {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: var(--color-cream);
             min-height: calc(100vh - 76px);
             padding: 2rem 0;
             margin: 0 -15px;
@@ -20,8 +20,8 @@
         }
 
         .form-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: var(--color-charcoal);
+            color: var(--color-cream);
             padding: 2rem;
             display: flex;
             align-items: center;
@@ -29,10 +29,11 @@
         }
 
         .form-icon {
-            width: 70px;
-            height: 70px;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 15px;
+            width: 60px;
+            height: 60px;
+            background: rgba(230,234,221,0.15);
+            border: 1.5px solid rgba(186,155,114,0.3);
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -45,14 +46,17 @@
 
         .form-header h1 {
             margin: 0;
-            font-size: 2rem;
-            font-weight: 700;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            font-weight: 500;
+            letter-spacing: 0.03em;
         }
 
         .form-header p {
             margin: 0.5rem 0 0;
-            opacity: 0.9;
-            font-size: 1rem;
+            opacity: 0.65;
+            font-size: 0.9rem;
+            letter-spacing: 0.02em;
         }
 
         /* Form body */
@@ -95,8 +99,8 @@
         }
 
         .section-title i {
-            color: #667eea;
-            font-size: 1.3rem;
+            color: var(--color-sage);
+            font-size: 1.2rem;
         }
 
         /* Form controls */
@@ -111,11 +115,11 @@
         }
 
         .form-label i {
-            color: #667eea;
+            color: var(--color-sage);
         }
 
         .form-label .required {
-            color: #f5576c;
+            color: var(--color-tan);
             margin-left: 0.25rem;
         }
 
@@ -131,26 +135,26 @@
 
         .form-control:focus,
         .form-select:focus {
-            border-color: #667eea;
-            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.15);
+            border-color: var(--color-sage);
+            box-shadow: 0 0 0 0.2rem rgba(162,165,141,0.2);
             background: white;
             outline: none;
         }
 
         .form-control.is-invalid,
         .form-select.is-invalid {
-            border-color: #f5576c;
-            background: #fff5f7;
+            border-color: #b04a3a;
+            background: #fdf5f4;
         }
 
         .form-control.is-invalid:focus,
         .form-select.is-invalid:focus {
-            box-shadow: 0 0 0 0.2rem rgba(245, 87, 108, 0.15);
+            box-shadow: 0 0 0 0.2rem rgba(176,74,58,0.15);
         }
 
         .invalid-feedback {
-            color: #f5576c;
-            font-size: 0.9rem;
+            color: #b04a3a;
+            font-size: 0.85rem;
             margin-top: 0.5rem;
             display: flex;
             align-items: center;
@@ -168,10 +172,10 @@
         }
 
         .input-group-text {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: var(--color-forest);
+            color: var(--color-cream);
             border: none;
-            font-weight: 600;
+            font-weight: 500;
             padding: 0.875rem 1rem;
         }
 
@@ -200,7 +204,7 @@
         }
 
         .char-counter.danger {
-            color: #f5576c;
+            color: var(--color-tan);
             font-weight: 600;
         }
 
@@ -227,15 +231,15 @@
         }
 
         .btn-save {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+            background: var(--color-forest);
+            color: var(--color-cream);
         }
 
         .btn-save:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
-            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
-            color: white;
+            box-shadow: 0 6px 20px rgba(88,98,74,0.35);
+            background: var(--color-charcoal);
+            color: var(--color-cream);
         }
 
         .btn-save:disabled {
@@ -438,6 +442,29 @@
                                             </div>
                                         @endif
                                     </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label for="category" class="form-label">
+                                        <i class="bi bi-tags"></i>
+                                        Categoría
+                                    </label>
+                                    <select name="category"
+                                            class="form-select {{ $errors->has('category') ? 'is-invalid' : '' }}"
+                                            id="category">
+                                        <option value="">— Sin categoría —</option>
+                                        <option value="balsamos" {{ old('category', $product->category ?? '') == 'balsamos' ? 'selected' : '' }}>Bálsamos</option>
+                                        <option value="mascarillas_polvo" {{ old('category', $product->category ?? '') == 'mascarillas_polvo' ? 'selected' : '' }}>Mascarillas en Polvo</option>
+                                        <option value="cremas_faciales" {{ old('category', $product->category ?? '') == 'cremas_faciales' ? 'selected' : '' }}>Cremas Faciales</option>
+                                        <option value="cremas_corporales" {{ old('category', $product->category ?? '') == 'cremas_corporales' ? 'selected' : '' }}>Cremas Corporales</option>
+                                        <option value="jabones" {{ old('category', $product->category ?? '') == 'jabones' ? 'selected' : '' }}>Jabones</option>
+                                    </select>
+                                    @if($errors->has('category'))
+                                        <div class="invalid-feedback d-block">
+                                            <i class="bi bi-x-circle"></i>
+                                            {{ $errors->first('category') }}
+                                        </div>
+                                    @endif
                                 </div>
 
                                 <div class="col-12">

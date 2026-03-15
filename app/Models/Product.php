@@ -15,7 +15,7 @@ class Product extends Model
      *
      * @var array
      */
-    protected $fillable = ["name", "description", "price", "image"];
+    protected $fillable = ["name", "description", "category", "price", "stock", "image"];
 
     /**
      * Get the attributes that should be cast.
@@ -27,6 +27,7 @@ class Product extends Model
         return [
             "id" => "integer",
             "price" => "decimal:2",
+            "stock" => "integer",
         ];
     }
 

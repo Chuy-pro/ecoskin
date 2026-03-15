@@ -46,7 +46,8 @@ class UserController extends Controller
 
             if (!$id) {
                 $rules["password"] = "required|string|min:8|confirmed";
-            } else {
+            }
+            else {
                 $rules["password"] = "nullable|string|min:8|confirmed";
             }
 
@@ -83,7 +84,8 @@ class UserController extends Controller
                         }
                     }
                 }
-            } else {
+            }
+            else {
                 // Crear usuario nuevo
                 $user = User::create([
                     'name' => $validated['name'],
@@ -108,9 +110,11 @@ class UserController extends Controller
             return redirect()
                 ->route("users.index")
                 ->with("success", "Usuario registrado exitosamente.");
-        } catch (ValidationException $e) {
+        }
+        catch (ValidationException $e) {
             return redirect()->back()->withErrors($e->errors())->withInput();
-        } catch (\Exception $e) {
+        }
+        catch (\Exception $e) {
             return redirect()
                 ->back()
                 ->withInput()
@@ -137,6 +141,73 @@ class UserController extends Controller
         return redirect()
             ->route("users.index")
             ->with("success", "Usuario eliminado exitosamente!!!");
+    }
+
+    public function profile()
+    {
+        return view('users.profile', ['user' => auth()->user()]);
+    }
+
+    public function updateProfile(Request $request)
+    {
+        $user = auth()->user();
+
+        $rules = [
+            'name' => 'required|string|max:255',
+            'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
+            'avatar' => 'nullable|image|max:2048',
+        ];
+
+        if ($request->filled('password')) {
+            $rules['password'] = 'required|string|min:8|confirmed';
+        }
+
+        $validated = $request->validate($rules);
+
+        $user->name = $validated['name'];
+        $user->email = $validated['email'];
+
+        if ($request->filled('password')) {
+            $user->password = Hash::make($validated['password']);
+        }
+
+        if ($request->hasFile('avatar')) {
+            if ($user->avatar) {
+                $this->fileService->delete($user->avatar);
+            }
+            $uploadResult = $this->fileService->upload($request->file('avatar'), 'users');
+            if ($uploadResult['success']) {
+                $user->avatar = $uploadResult['path'];
+            }
+        }
+
+        $user->save();
+
+        return redirect()->back()->with('success', 'Perfil actualizado correctamente.');
+    }
+
+    public function deactivate()
+    {
+        $user = auth()->user();
+        $user->is_active = false;
+        $user->save();
+
+        auth()->logout();
+
+        return redirect('/')->with('success', 'Tu cuenta ha sido desactivada.');
+    }
+
+    public function deleteAccount()
+    {
+        $user = auth()->user();
+
+        if ($user->avatar) {
+            $this->fileService->delete($user->avatar);
+        }
+
+        $user->delete();
+
+        return redirect('/')->with('success', 'Tu cuenta ha sido eliminada permanentemente.');
     }
 
     public function dataTable(Request $request)
@@ -175,8 +246,8 @@ class UserController extends Controller
         $data = $data->map(function ($user) {
             $avatarHtml = "";
             if (
-                $user->avatar &&
-                Storage::disk("public")->exists($user->avatar)
+            $user->avatar &&
+            Storage::disk("public")->exists($user->avatar)
             ) {
                 $avatarHtml =
                     '<img src="' .
@@ -184,26 +255,27 @@ class UserController extends Controller
                     '" alt="' .
                     $user->name .
                     '" class="img-thumbnail" style="width: 50px; height: 50px; object-fit: cover; border-radius: 50%;">';
-            } else {
+            }
+            else {
                 $avatarHtml =
                     '<div class="bg-light d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; border-radius: 50%;"><i class="bi bi-person text-muted"></i></div>';
             }
 
             return [
-                "avatar" => $avatarHtml,
-                "name" => $user->name,
-                "email" => $user->email,
-                "created_at" => $user->created_at->format('Y-m-d H:i'),
-                "actions" =>
-                    '
+            "avatar" => $avatarHtml,
+            "name" => $user->name,
+            "email" => $user->email,
+            "created_at" => $user->created_at->format('Y-m-d H:i'),
+            "actions" =>
+            '
                     <button class="btn btn-primary btn-sm" onclick="execute(\'/users/' .
-                    $user->id .
-                    '/edit\')">
+            $user->id .
+            '/edit\')">
                         <i class="bi bi-pencil"></i> <span class="d-none d-sm-inline">Edit</span>
                     </button>
                     <button class="btn btn-danger btn-sm" onclick="deleteRecord(\'/users/' .
-                    $user->id .
-                    '\')">
+            $user->id .
+            '\')">
                         <i class="bi bi-trash"></i> <span class="d-none d-sm-inline">Delete</span>
                     </button>
                 ',
@@ -211,7 +283,7 @@ class UserController extends Controller
         });
 
         return response()->json([
-            "draw" => (int) $request->input("draw"),
+            "draw" => (int)$request->input("draw"),
             "recordsTotal" => $totalRecords,
             "recordsFiltered" => $recordsFiltered,
             "data" => $data,
@@ -229,7 +301,8 @@ class UserController extends Controller
                 $user->avatar,
                 "usuario_" . $user->id . "_" . basename($user->avatar),
             );
-        } catch (\Exception $e) {
+        }
+        catch (\Exception $e) {
             abort(404, "Archivo no encontrado");
         }
     }

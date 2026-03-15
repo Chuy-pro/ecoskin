@@ -8,15 +8,15 @@ use Illuminate\Foundation\Auth\AuthenticatesUsers;
 class LoginController extends Controller
 {
     /*
-    |--------------------------------------------------------------------------
-    | Login Controller
-    |--------------------------------------------------------------------------
-    |
-    | This controller handles authenticating users for the application and
-    | redirecting them to your home screen. The controller uses a trait
-    | to conveniently provide its functionality to your applications.
-    |
-    */
+     |--------------------------------------------------------------------------
+     | Login Controller
+     |--------------------------------------------------------------------------
+     |
+     | This controller handles authenticating users for the application and
+     | redirecting them to your home screen. The controller uses a trait
+     | to conveniently provide its functionality to your applications.
+     |
+     */
 
     use AuthenticatesUsers;
 
@@ -26,6 +26,11 @@ class LoginController extends Controller
      * @var string
      */
     protected $redirectTo = "/home";
+
+    protected function credentials(\Illuminate\Http\Request $request)
+    {
+        return array_merge($request->only($this->username(), 'password'), ['is_active' => true]);
+    }
 
     /**
      * Create a new controller instance.
@@ -69,31 +74,31 @@ class LoginController extends Controller
         return $this->loggedOut($request) ?: redirect("/");
     }
 
-    /**
-     * Handle GET logout requests
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return \Illuminate\Http\RedirectResponse
-     */
-    // protected function handleGetLogout(\Illuminate\Http\Request $request)
-    // {
-    //     // Perform the same logout actions as POST
-    //     $this->guard()->logout();
+/**
+ * Handle GET logout requests
+ *
+ * @param  \Illuminate\Http\Request  $request
+ * @return \Illuminate\Http\RedirectResponse
+ */
+// protected function handleGetLogout(\Illuminate\Http\Request $request)
+// {
+//     // Perform the same logout actions as POST
+//     $this->guard()->logout();
 
-    //     $request->session()->invalidate();
-    //     $request->session()->regenerateToken();
+//     $request->session()->invalidate();
+//     $request->session()->regenerateToken();
 
-    //     // Clear all session data
-    //     $request->session()->flush();
+//     // Clear all session data
+//     $request->session()->flush();
 
-    //     // Clear authentication cookies
-    //     if ($request->hasCookie("laravel_session")) {
-    //         \Cookie::queue(\Cookie::forget("laravel_session"));
-    //     }
+//     // Clear authentication cookies
+//     if ($request->hasCookie("laravel_session")) {
+//         \Cookie::queue(\Cookie::forget("laravel_session"));
+//     }
 
-    //     // Add a message to indicate successful logout
-    //     return redirect("/")
-    //         ->with("status", "Has cerrado sesión correctamente.")
-    //         ->with("logout_method", "get");
-    // }
+//     // Add a message to indicate successful logout
+//     return redirect("/")
+//         ->with("status", "Has cerrado sesión correctamente.")
+//         ->with("logout_method", "get");
+// }
 }

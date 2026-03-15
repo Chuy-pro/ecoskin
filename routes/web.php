@@ -12,10 +12,21 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
+use App\Http\Controllers\Admin\UserController as AdminUser;
+use App\Http\Controllers\Admin\OrderController as AdminOrder;
+use App\Http\Controllers\Admin\CartController as AdminCart;
+use App\Http\Controllers\Admin\CartSyncController;
+use App\Http\Controllers\Admin\ProductController as AdminProduct;
+use App\Http\Controllers\Admin\LoginController as AdminLogin;
+
 
 use App\Http\Controllers\UserController;
 
 Route::get("/", [ProductController::class , "welcome"])->name("welcome");
+Route::get("/nosotros", fn() => view("nosotros"))->name("nosotros");
+
 
 // Custom auth routes with better control
 Route::get("login", [LoginController::class , "showLoginForm"])->name("login");
@@ -56,43 +67,59 @@ Route::middleware(["auth", "security:auth"])->group(function () {
 
     // Ruta del carrito
     Route::get('/cart', [CartController::class , 'index'])->name('cart.index');
+    Route::post('/cart/sync', [CartSyncController::class , 'sync'])->name('cart.sync');
 
-    // Rutas de productos
-    Route::resource("products", ProductController::class)->except([
-        "show",
-        "update",
-    ]);
-    Route::get("productos", [ProductController::class , "index"])->name(
-        "productos.index",
-    );
-    Route::get("productos/agregar", [ProductController::class , "create"])->name(
-        "productos.create",
-    );
-    Route::get("products/data", [ProductController::class , "dataTable"])->name(
-        "products.data",
-    );
-    Route::get("products/{product}/download-image", [
-        ProductController::class ,
-        "downloadImage",
-    ])->name("products.download-image");
+    // Perfil de Usuario
+    Route::get('/profile', [UserController::class , 'profile'])->name('profile');
+    Route::post('/profile/update', [UserController::class , 'updateProfile'])->name('profile.update');
+    Route::post('/profile/deactivate', [UserController::class , 'deactivate'])->name('profile.deactivate');
+    Route::post('/profile/delete', [UserController::class , 'deleteAccount'])->name('profile.delete');
 
     // Rutas de empresas
     Route::resource('companies', CompanyController::class)->except(['show', 'update']);
     Route::get('companies/data', [CompanyController::class , 'dataTable'])->name('companies.data');
 
-    // Rutas de usuarios (Solo Admin)
-    Route::middleware(["role:admin"])->group(function () {
-            Route::resource("users", UserController::class)->except([
-                "show",
-                "update",
+    // Rutas de Checkout
+    Route::get('/checkout', [CheckoutController::class , 'index'])->name('checkout.index');
+    Route::post('/checkout/process', [CheckoutController::class , 'store'])->name('checkout.process');
+    Route::get('/checkout/success/{order}', [CheckoutController::class , 'success'])->name('checkout.success');
+    Route::get('/checkout/order/{order}/receipt/download', [CheckoutController::class, 'downloadReceipt'])->name('checkout.receipt.download');
+    Route::get('/checkout/order/{order}/receipt/print', [CheckoutController::class, 'printReceipt'])->name('checkout.receipt.print');
+    Route::get('/checkout/order/{order}/ticket/download', [CheckoutController::class, 'downloadTicket'])->name('checkout.ticket.download');
+    Route::get('/checkout/order/{order}/ticket/print', [CheckoutController::class, 'printTicket'])->name('checkout.ticket.print');
+    Route::post('/checkout/order/{order}/ticket/raw-print', [CheckoutController::class, 'rawPrint'])->name('checkout.ticket.raw-print');
+    Route::get('/checkout/cancel/{order}', [CheckoutController::class , 'cancel'])->name('checkout.cancel');
+
+    // Rutas de administración
+    Route::get('admin/login', [AdminLogin::class , 'showLoginForm'])->name('admin.login');
+    Route::post('admin/login', [AdminLogin::class , 'login']);
+
+    Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['role:admin']], function () {
+            Route::get('/dashboard', [AdminDashboard::class , 'index'])->name('dashboard');
+
+            // Usuarios
+            Route::get('/users', [AdminUser::class , 'index'])->name('users.index');
+            Route::get('/users/data', [AdminUser::class , 'dataTable'])->name('users.data');
+            Route::post('/users/{user}/toggle-status', [AdminUser::class , 'toggleStatus'])->name('users.toggle-status');
+
+            // Productos
+            Route::resource('products', AdminProduct::class)->names([
+                'index' => 'products.index',
+                'create' => 'products.create',
+                'store' => 'products.store',
+                'edit' => 'products.edit',
+                'update' => 'products.update',
+                'destroy' => 'products.destroy',
             ]);
-            Route::get("users/data", [UserController::class , "dataTable"])->name(
-                "users.data",
-            );
-            Route::get("users/{user}/download-avatar", [
-                UserController::class ,
-                "downloadAvatar",
-            ])->name("users.download-avatar");
+            Route::get('products-data', [AdminProduct::class , 'dataTable'])->name('products.data');
+
+            // Pedidos
+            Route::get('/orders', [AdminOrder::class , 'index'])->name('orders.index');
+            Route::get('/orders/{order}', [AdminOrder::class , 'show'])->name('orders.show');
+            Route::post('/orders/{order}/status', [AdminOrder::class , 'updateStatus'])->name('orders.update-status');
+
+            // Carritos Abandonados
+            Route::get('/carts/abandoned', [AdminCart::class , 'abandoned'])->name('carts.abandoned');
         }
         );
     });
