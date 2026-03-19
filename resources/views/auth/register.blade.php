@@ -225,6 +225,8 @@
                            required
                            autocomplete="name"
                            autofocus
+                           pattern="[a-zA-Z\sñÑáéíóúÁÉÍÓÚ]+"
+                           title="El nombre solo debe contener letras y espacios"
                            placeholder="Nombre completo">
                     <label for="name">
                         <i class="bi bi-person me-2"></i>Nombre Completo
@@ -266,6 +268,9 @@
                     <label for="password">
                         <i class="bi bi-key me-2"></i>Contraseña
                     </label>
+                    <div class="password-requirements text-muted small mt-1 ms-1">
+                        <i class="bi bi-info-circle me-1"></i>Min. 8 caracteres, 1 mayúscula, 1 número y 1 símbolo.
+                    </div>
                     <div class="strength-bar">
                         <div class="strength-bar-fill" id="strengthBar"></div>
                     </div>

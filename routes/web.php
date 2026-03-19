@@ -12,6 +12,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboard;
 use App\Http\Controllers\Admin\UserController as AdminUser;
@@ -20,11 +21,13 @@ use App\Http\Controllers\Admin\CartController as AdminCart;
 use App\Http\Controllers\Admin\CartSyncController;
 use App\Http\Controllers\Admin\ProductController as AdminProduct;
 use App\Http\Controllers\Admin\LoginController as AdminLogin;
+use App\Http\Controllers\Admin\CategoryController as AdminCategory;
 
 
 use App\Http\Controllers\UserController;
 
 Route::get("/", [ProductController::class , "welcome"])->name("welcome");
+Route::get("/productos/{product}", [ProductController::class, "show"])->name("products.show");
 Route::get("/nosotros", fn() => view("nosotros"))->name("nosotros");
 
 
@@ -69,6 +72,10 @@ Route::middleware(["auth", "security:auth"])->group(function () {
     Route::get('/cart', [CartController::class , 'index'])->name('cart.index');
     Route::post('/cart/sync', [CartSyncController::class , 'sync'])->name('cart.sync');
 
+    // Pedidos (Usuario)
+    Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+    Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
+
     // Perfil de Usuario
     Route::get('/profile', [UserController::class , 'profile'])->name('profile');
     Route::post('/profile/update', [UserController::class , 'updateProfile'])->name('profile.update');
@@ -101,6 +108,20 @@ Route::middleware(["auth", "security:auth"])->group(function () {
             Route::get('/users', [AdminUser::class , 'index'])->name('users.index');
             Route::get('/users/data', [AdminUser::class , 'dataTable'])->name('users.data');
             Route::post('/users/{user}/toggle-status', [AdminUser::class , 'toggleStatus'])->name('users.toggle-status');
+            Route::post('/users/{user}/assign-role', [AdminUser::class , 'assignRole'])->name('users.assign-role');
+            Route::get('/users/{user}/edit', [AdminUser::class , 'edit'])->name('users.edit');
+            Route::post('/users/{user}/update', [AdminUser::class , 'update'])->name('users.update');
+            Route::delete('/users/{user}', [AdminUser::class , 'destroy'])->name('users.destroy');
+
+            // Categorías
+            Route::resource('categories', AdminCategory::class)->names([
+                'index'   => 'categories.index',
+                'create'  => 'categories.create',
+                'store'   => 'categories.store',
+                'edit'    => 'categories.edit',
+                'update'  => 'categories.update',
+                'destroy' => 'categories.destroy',
+            ]);
 
             // Productos
             Route::resource('products', AdminProduct::class)->names([

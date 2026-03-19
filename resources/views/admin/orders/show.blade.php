@@ -77,7 +77,6 @@
                             <option value="processing" {{ $order->status === 'processing' ? 'selected' : '' }}>Procesando</option>
                             <option value="shipped" {{ $order->status === 'shipped' ? 'selected' : '' }}>Enviado</option>
                             <option value="completed" {{ $order->status === 'completed' ? 'selected' : '' }}>Completado</option>
-                            <option value="cancelled" {{ $order->status === 'cancelled' ? 'selected' : '' }}>Cancelado</option>
                         </select>
                     </div>
                     <button type="submit" class="btn btn-primary w-100">Actualizar Estado</button>

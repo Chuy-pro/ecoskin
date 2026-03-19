@@ -62,6 +62,9 @@
             <button type="submit" class="btn btn-admin w-100">Iniciar Sesión</button>
         </form>
         <div class="text-center mt-3">
+            @if (Route::has('password.request'))
+                <a href="{{ route('password.request') }}" class="text-muted text-decoration-none small d-block mb-2">¿Olvidaste tu contraseña?</a>
+            @endif
             <a href="{{ url('/') }}" class="text-muted text-decoration-none small">Volver a la tienda</a>
         </div>
     </div>

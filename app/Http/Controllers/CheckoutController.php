@@ -200,7 +200,16 @@ class CheckoutController extends Controller
 
     public function cancel(Order $order)
     {
-        $order->update(['status' => 'cancelled']);
-        return redirect()->route('cart.index')->with('error', 'El pago fue cancelado.');
+        // Solo restaurar stock si no estaba ya cancelado para evitar duplicados
+        if ($order->status !== 'cancelled') {
+            DB::transaction(function () use ($order) {
+                foreach ($order->items as $item) {
+                    $item->product->increment('stock', $item->quantity);
+                }
+                $order->update(['status' => 'cancelled']);
+            });
+        }
+        
+        return redirect()->route('cart.index')->with('error', 'El pago fue cancelado y los productos han sido devueltos al inventario.');
     }
 }

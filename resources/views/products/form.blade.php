@@ -453,11 +453,11 @@
                                             class="form-select {{ $errors->has('category') ? 'is-invalid' : '' }}"
                                             id="category">
                                         <option value="">— Sin categoría —</option>
-                                        <option value="balsamos" {{ old('category', $product->category ?? '') == 'balsamos' ? 'selected' : '' }}>Bálsamos</option>
-                                        <option value="mascarillas_polvo" {{ old('category', $product->category ?? '') == 'mascarillas_polvo' ? 'selected' : '' }}>Mascarillas en Polvo</option>
-                                        <option value="cremas_faciales" {{ old('category', $product->category ?? '') == 'cremas_faciales' ? 'selected' : '' }}>Cremas Faciales</option>
-                                        <option value="cremas_corporales" {{ old('category', $product->category ?? '') == 'cremas_corporales' ? 'selected' : '' }}>Cremas Corporales</option>
-                                        <option value="jabones" {{ old('category', $product->category ?? '') == 'jabones' ? 'selected' : '' }}>Jabones</option>
+                                        @foreach($globalCategories ?? [] as $cat)
+                                            <option value="{{ $cat->slug }}" {{ old('category', $product->category ?? '') == $cat->slug ? 'selected' : '' }}>
+                                                {{ $cat->name }}
+                                            </option>
+                                        @endforeach
                                     </select>
                                     @if($errors->has('category'))
                                         <div class="invalid-feedback d-block">

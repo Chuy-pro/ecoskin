@@ -15,11 +15,32 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable, HasRoles;
 
     /**
+     * Send the password reset notification.
+     *
+     * @param  string  $token
+     * @return void
+     */
+    public function sendPasswordResetNotification($token)
+    {
+        $this->notify(new \App\Notifications\ResetPasswordNotification($token));
+    }
+
+    /**
+     * Get the orders for the user.
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function orders(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Order::class);
+    }
+
+    /**
      * The attributes that are mass assignable.
      *
      * @var list<string>
      */
-    protected $fillable = ["name", "email", "password", "avatar", "is_active"];
+    protected $fillable = ["name", "email", "password", "avatar", "is_active", "is_alpha"];
 
     /**
      * The attributes that should be hidden for serialization.
@@ -39,6 +60,7 @@ class User extends Authenticatable
             "email_verified_at" => "datetime",
             "password" => "hashed",
             "is_active" => "boolean",
+            "is_alpha" => "boolean",
         ];
     }
 

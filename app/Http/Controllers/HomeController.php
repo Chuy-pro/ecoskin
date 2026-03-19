@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Product;
+use App\Models\Category;
+use Illuminate\Support\Facades\DB;
 
 class HomeController extends Controller
 {
@@ -40,11 +42,13 @@ class HomeController extends Controller
         // Filtro de categoría
         $category = $request->input('category', '');
         if (!empty($category)) {
-            $query->where('category', $category);
+            $query->whereHas('categories', function($q) use ($category) {
+                $q->where('slug', $category);
+            });
         }
 
         // Paginación (12 productos por página)
-        $products = $query->orderBy('created_at', 'desc')->paginate(12);
+        $products = $query->with('categories')->orderBy('created_at', 'desc')->paginate(12);
 
         // Mantener parámetros de búsqueda en la paginación
         $products->appends(['search' => $search, 'category' => $category]);
@@ -52,20 +56,18 @@ class HomeController extends Controller
         // Estadísticas generales (sin filtro)
         $allProducts = Product::all();
 
-        // Categorías disponibles
-        $categories = [
-            'balsamos' => 'Bálsamos',
-            'mascarillas_polvo' => 'Mascarillas en Polvo',
-            'cremas_faciales' => 'Cremas Faciales',
-            'cremas_corporales' => 'Cremas Corporales',
-            'jabones' => 'Jabones',
-        ];
+        // Categorías disponibles (ahora dinámicas)
+        $categories = Category::pluck('name', 'slug')->toArray();
 
-        // Conteo por categoría
-        $categoryCounts = Product::selectRaw('category, count(*) as total')
-            ->whereNotNull('category')
-            ->groupBy('category')
-            ->pluck('total', 'category');
+        // Conteo por categoría (usando la relación pivot)
+        $categoryCounts = DB::table('category_product')
+            ->join('categories', 'category_product.category_id', '=', 'categories.id')
+            ->selectRaw('categories.slug, count(*) as total')
+            ->groupBy('categories.slug')
+            ->pluck('total', 'slug');
+
+        // Categorías amigables (dinámicas)
+        $friendlyCategories = Category::pluck('name', 'slug')->toArray();
 
         return view("home", [
             'products' => $products,
@@ -75,6 +77,7 @@ class HomeController extends Controller
             'categoryCounts' => $categoryCounts,
             'totalProducts' => $allProducts->count(),
             'avgPrice' => $allProducts->avg('price') ?? 0,
+            'friendlyCategories' => $friendlyCategories, // Added this line
         ]);
     }
 }

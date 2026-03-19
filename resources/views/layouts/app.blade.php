@@ -7,7 +7,10 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Jesus\'s page') }}</title>
+    <title>{{ config('app.name', 'EcoSkin') }}</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
 
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.bunny.net">
@@ -278,6 +281,329 @@
                 justify-content: center;
             }
         }
+        /* Grid de Productos Premium */
+        .eco-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+            padding: 1rem 0;
+        }
+
+        /* Tarjeta de Producto Premium */
+        .eco-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(45,45,38,0.08);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: none;
+            position: relative;
+        }
+
+        .eco-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(45,45,38,0.15);
+        }
+
+        .eco-card__img-wrap {
+            position: relative;
+            height: 240px;
+            background: var(--color-cream);
+            overflow: hidden;
+        }
+
+        .eco-card__img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .eco-card:hover .eco-card__img {
+            transform: scale(1.08);
+        }
+
+        .eco-card__badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--color-forest);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 5;
+        }
+
+        .eco-card__body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .eco-card__title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .eco-card__desc {
+            font-size: 0.85rem;
+            color: var(--color-sage);
+            margin-bottom: 1.25rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex-grow: 1;
+        }
+
+        .eco-card__footer {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(45,45,38,0.05);
+        }
+
+        .eco-card__price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .eco-card__price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--color-forest);
+        }
+
+        .eco-card__stock {
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Carrusel en Tarjeta */
+        .eco-carousel { position: relative; }
+        .eco-carousel__track { display: flex; transition: transform 0.5s ease; height: 100%; }
+        .eco-carousel__img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; }
+        .eco-carousel__btn {
+            position: absolute;
+            top: 50%; transform: translateY(-50%);
+            background: rgba(255,255,255,0.7);
+            border: none; width: 30px; height: 30px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: all 0.3s; z-index: 10;
+        }
+        .eco-card:hover .eco-carousel__btn { opacity: 1; }
+        .eco-carousel__btn:hover { background: var(--color-tan); color: white; }
+        .eco-carousel__btn--prev { left: 10px; }
+        .eco-carousel__btn--next { right: 10px; }
+        .eco-carousel__dots {
+            position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 5px; z-index: 10;
+        }
+        .eco-carousel__dot {
+            width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.5);
+            cursor: pointer; transition: all 0.3s;
+        }
+        .eco-carousel__dot.active { background: var(--color-tan); transform: scale(1.3); }
+
+        /* Botones Premium Globales */
+        .btn-tan-premium {
+            background-color: var(--color-tan);
+            color: white;
+            border: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .btn-tan-premium:hover:not(:disabled) {
+            background-color: #96784a;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(186, 155, 114, 0.3);
+        }
+
+        .btn-tan-premium:active:not(:disabled) {
+            transform: scale(0.95);
+        }
+
+        .btn-tan-premium:disabled {
+            background-color: #d1d1d1;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .btn-rounded-pill {
+            border-radius: 50px;
+        }
+
+        /* Footer Redesign */
+        .footer-premium {
+            background: var(--color-charcoal);
+            color: var(--color-cream);
+            padding: 5rem 0 2rem;
+            margin-top: 5rem;
+            border-top: 4px solid var(--color-forest);
+        }
+
+        .footer-brand-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-tan);
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .footer-brand-desc {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            opacity: 0.8;
+            max-width: 320px;
+        }
+
+        .footer-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--color-cream);
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--color-tan);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--color-cream);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            opacity: 0.75;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--color-tan);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(230, 234, 221, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-cream);
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 1.3rem;
+            border: 1px solid rgba(230, 234, 221, 0.05);
+        }
+
+        .social-icon:hover {
+            background: var(--color-tan);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(186, 155, 114, 0.3);
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            opacity: 0.85;
+        }
+
+        .footer-contact-item i {
+            color: var(--color-tan);
+            font-size: 1.1rem;
+            margin-top: 0.2rem;
+        }
+
+        .footer-bottom {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(230, 234, 221, 0.1);
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        @media (max-width: 768px) {
+            .footer-premium {
+                padding: 3rem 0 2rem;
+                text-align: center;
+            }
+            .footer-brand-title, .footer-heading::after {
+                justify-content: center;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .footer-brand-desc {
+                margin: 0 auto 2rem;
+            }
+            .social-links {
+                justify-content: center;
+            }
+            .footer-links a {
+                justify-content: center;
+            }
+            .footer-contact-item {
+                justify-content: center;
+            }
+        }
     </style>
 
     <!-- Page-specific styles -->
@@ -320,9 +646,9 @@
             <div class="container">
                 <a class="navbar-brand" href="{{ url('/') }}">
                     <div class="navbar-brand-icon">
-                        <i class="bi bi-box-seam-fill"></i>
+                        <i class="bi bi-leaf-fill"></i>
                     </div>
-                    <span>{{ config('app.name', 'Jesus\'s page') }}</span>
+                    <span>{{ config('app.name', 'EcoSkin') }}</span>
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
                     <span class="navbar-toggler-icon"></span>
@@ -341,11 +667,15 @@
                                 <i class="bi bi-bag me-1"></i> Productos
                             </a>
                             <ul class="dropdown-menu border-0 shadow-sm" aria-labelledby="navbarDropdownProducts">
-                                <li><a class="dropdown-item" href="{{ url('/') }}?category=balsamos"><i class="bi bi-droplet-half me-2"></i>Bálsamos</a></li>
-                                <li><a class="dropdown-item" href="{{ url('/') }}?category=mascarillas_polvo"><i class="bi bi-stars me-2"></i>Mascarillas</a></li>
-                                <li><a class="dropdown-item" href="{{ url('/') }}?category=cremas_faciales"><i class="bi bi-brightness-high me-2"></i>Cremas Faciales</a></li>
-                                <li><a class="dropdown-item" href="{{ url('/') }}?category=cremas_corporales"><i class="bi bi-heart-pulse me-2"></i>Cremas Corporales</a></li>
-                                <li><a class="dropdown-item" href="{{ url('/') }}?category=jabones"><i class="bi bi-gem me-2"></i>Jabones</a></li>
+                                @forelse($globalCategories ?? [] as $category)
+                                    <li>
+                                        <a class="dropdown-item" href="{{ url('/') }}?category={{ $category->slug }}">
+                                            <i class="bi {{ $category->getIcon() }} me-2"></i>{{ $category->name }}
+                                        </a>
+                                    </li>
+                                @empty
+                                    <li><span class="dropdown-item text-muted small">No hay categorías</span></li>
+                                @endforelse
                                 <li><hr class="dropdown-divider"></li>
                                 <li><a class="dropdown-item" href="{{ url('/') }}#productos"><i class="bi bi-grid-fill me-2"></i>Ver Todo</a></li>
                             </ul>
@@ -402,6 +732,10 @@
                                     <a class="dropdown-item" href="{{ route('profile') }}">
                                         <i class="bi bi-person-bounding-box"></i>
                                         <span>Mi Perfil</span>
+                                    </a>
+                                    <a class="dropdown-item" href="{{ route('orders.index') }}">
+                                        <i class="bi bi-clock-history"></i>
+                                        <span>Mis Pedidos</span>
                                     </a>
                                     @role('admin')
                                     <a class="dropdown-item" href="{{ route('admin.dashboard') }}">
@@ -464,12 +798,66 @@
             </div>
         </div>
 
-        <footer>
-            <div class="container text-center">
-                <p>
-                    <i class="bi bi-heart-fill me-2"></i>
-                    Hecho con amor por Jesus's Team © {{ date('Y') }}
-                </p>
+        <footer class="footer-premium">
+            <div class="container">
+                <div class="row g-5">
+                    <!-- Brand Column -->
+                    <div class="col-lg-4 col-md-6 text-center text-md-start">
+                        <div class="footer-brand-title">
+                            <i class="bi bi-leaf-fill"></i>
+                            <span>EcoSkin</span>
+                        </div>
+                        <p class="footer-brand-desc">
+                            Cuidamos tu piel con la sabiduría de la naturaleza. Productos artesanales, orgánicos y libres de crueldad, diseñados para resaltar tu belleza natural.
+                        </p>
+                        <div class="social-links">
+                            <a href="https://www.facebook.com/share/1Dtj5MXHBN/" target="_blank" class="social-icon" title="Facebook">
+                                <i class="bi bi-facebook"></i>
+                            </a>
+                            <a href="https://www.instagram.com/ecoskin_2025?igsh=MWIzd3NxdXE2b2R5YQ==" target="_blank" class="social-icon" title="Instagram">
+                                <i class="bi bi-instagram"></i>
+                            </a>
+                            <a href="https://www.tiktok.com/@ecoskin_cosmetics?_r=1&_t=ZS-94pIt4J6MUv" target="_blank" class="social-icon" title="TikTok">
+                                <i class="bi bi-tiktok"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Links Column -->
+                    <div class="col-lg-4 col-md-6">
+                        <h5 class="footer-heading">Navegación</h5>
+                        <ul class="footer-links">
+                            <li><a href="{{ url('/') }}"><i class="bi bi-dot"></i> Inicio</a></li>
+                            <li><a href="{{ route('nosotros') }}"><i class="bi bi-dot"></i> Sobre Nosotros</a></li>
+                            <li><a href="{{ url('/') }}#productos"><i class="bi bi-dot"></i> Nuestros Productos</a></li>
+                            <li><a href="{{ route('cart.index') }}"><i class="bi bi-dot"></i> Mi Carrito</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Contact Column -->
+                    <div class="col-lg-4 col-md-12">
+                        <h5 class="footer-heading">Contacto</h5>
+                        <div class="footer-contact-item">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            <span>Av. Naturaleza #123, Ciudad de México, CP 01000</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="bi bi-telephone-fill"></i>
+                            <span>+52 1 234 567 890</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i class="bi bi-envelope-heart-fill"></i>
+                            <span>hola@ecoskin.com.mx</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p>
+                        <i class="bi bi-heart-fill text-danger me-2"></i>
+                        © {{ date('Y') }} ecoskin cosmetic
+                    </p>
+                </div>
             </div>
         </footer>
     </div>
@@ -530,44 +918,73 @@
             }
         }
 
-        function addToCart(productId, productName, productPrice, productImage = null, stock = 999) {
+        function addToCart(productId, productName, productPrice, productImage = null, stock = 999, qty = 1) {
             @guest
                 // Si no está logueado, redirigir al login
-                if (confirm('Debes iniciar sesión para agregar productos al carrito. ¿Deseas ir al login?')) {
+                showToastNotification('Debes iniciar sesión para agregar productos al carrito.', 'info');
+                setTimeout(() => {
                     window.location.href = "{{ route('login') }}";
-                }
+                }, 1500);
                 return false;
             @endguest
 
+            const quantityToAdd = parseInt(qty) || 1;
             const cart = getCart();
             const existingItem = cart.find(item => item.id == productId);
 
             if (existingItem) {
-                if (existingItem.quantity + 1 > stock) {
+                if (existingItem.quantity + quantityToAdd > stock) {
                     showToastNotification('Lo sentimos, no hay más stock disponible para este producto.', 'error');
                     return false;
                 }
-                existingItem.quantity += 1;
-                // Actualizar stock por si ha cambiado
+                existingItem.quantity += quantityToAdd;
                 existingItem.stock = stock;
             } else {
-                if (1 > stock) {
-                    showToastNotification('Lo sentimos, este producto está agotado.', 'error');
+                if (quantityToAdd > stock) {
+                    showToastNotification('Lo sentimos, este producto está agotado o no hay suficiente stock.', 'error');
                     return false;
                 }
                 cart.push({
                     id: productId,
                     name: productName,
                     price: parseFloat(productPrice),
-                    quantity: 1,
+                    quantity: quantityToAdd,
                     image: productImage,
                     stock: stock
                 });
             }
 
             saveCart(cart);
-            showToastNotification('Producto agregado al carrito', 'success');
+            showToastNotification(quantityToAdd > 1 ? `Agregados ${quantityToAdd} productos al carrito` : '¡Agregado con éxito!', 'success');
             return true;
+        }
+
+        function addToCartWithFeedback(btn, productId, productName, productPrice, productImage, stock, qty = 1) {
+            if (btn.disabled) return;
+            
+            const originalContent = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Agregando...';
+
+            const success = addToCart(productId, productName, productPrice, productImage, stock, qty);
+
+            setTimeout(() => {
+                if (success) {
+                    btn.innerHTML = '<i class="bi bi-check-lg fs-5 me-2"></i> ¡Listo!';
+                    btn.classList.add('btn-success');
+                    btn.classList.remove('btn-tan-premium');
+                    
+                    setTimeout(() => {
+                        btn.innerHTML = originalContent;
+                        btn.disabled = false;
+                        btn.classList.remove('btn-success');
+                        btn.classList.add('btn-tan-premium');
+                    }, 2000);
+                } else {
+                    btn.innerHTML = originalContent;
+                    btn.disabled = false;
+                }
+            }, 600);
         }
 
         function removeFromCart(productId) {
@@ -638,7 +1055,7 @@
                                 <i class="bi bi-dash"></i>
                             </button>
                             <span class="fw-bold" style="min-width: 30px; text-align: center;">${item.quantity}</span>
-                            <button class="btn btn-sm btn-outline-secondary" onclick="updateQuantity(${item.id}, 1)" style="width: 30px; height: 30px; padding: 0; border-radius: 50%;">
+                            <button class="btn btn-sm btn-outline-secondary" onclick="updateQuantity(${item.id}, 1)" style="width: 30px; height: 30px; padding: 0; border-radius: 50%;" ${item.quantity >= (item.stock || 999) ? 'disabled style="opacity:0.4; cursor:not-allowed;"' : ''}>
                                 <i class="bi bi-plus"></i>
                             </button>
                         </div>
@@ -677,79 +1094,127 @@
         function showToastNotification(message, type = 'success') {
             const icon = type === 'success' ? 'cart-check-fill' : type === 'error' ? 'x-circle-fill' : 'info-circle-fill';
             const bgColor = type === 'success' ? 'var(--color-forest)' : type === 'error' ? '#b04a3a' : 'var(--color-sage)';
+            const title = type === 'success' ? '¡Éxito!' : type === 'error' ? 'Error' : 'Información';
 
+            // Asegurar que exista el contenedor de toasts
+            let container = document.getElementById('toast-container-custom');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'toast-container-custom';
+                container.style.cssText = 'position: fixed; top: 30px; right: 30px; z-index: 9999; display: flex; flex-direction: column; gap: 1rem; pointer-events: none;';
+                document.body.appendChild(container);
+            }
+
+            const toastId = 'toast-' + Date.now();
             const toastHtml = `
-                <div class="toast-custom align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true"
-                     style="position: fixed; top: 100px; right: 30px; z-index: 9999; background: ${bgColor}; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); min-width: 350px; animation: slideInRight 0.4s ease, fadeOut 0.4s ease 4.6s;">
-                    <div class="d-flex align-items-center p-3">
-                        <div class="toast-icon me-3" style="width: 50px; height: 50px; background: rgba(255,255,255,0.2); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                            <i class="bi bi-${icon}" style="font-size: 1.75rem;"></i>
+                <div id="${toastId}" class="toast-custom d-flex align-items-center text-white border-0 shadow-lg" 
+                     style="background: ${bgColor}; border-radius: 12px; min-width: 320px; pointer-events: auto; animation: slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1);">
+                    <div class="d-flex align-items-center p-3 w-100 position-relative">
+                        <div class="toast-icon me-3 d-flex align-items-center justify-content-center" 
+                             style="width: 42px; height: 42px; background: rgba(255,255,255,0.2); border-radius: 10px;">
+                            <i class="bi bi-${icon}" style="font-size: 1.5rem;"></i>
                         </div>
-                        <div class="toast-content flex-grow-1">
-                            <div class="toast-title" style="font-weight: 700; font-size: 1.1rem; margin-bottom: 0.25rem;">
-                                ${type === 'success' ? '¡Éxito!' : type === 'error' ? 'Error' : 'Información'}
-                            </div>
-                            <div class="toast-message" style="font-size: 0.95rem; opacity: 0.95;">
-                                ${message}
-                            </div>
+                        <div class="flex-grow-1">
+                            <div style="font-weight: 700; font-size: 1rem; margin-bottom: 2px;">${title}</div>
+                            <div style="font-size: 0.85rem; opacity: 0.9;">${message}</div>
                         </div>
-                        <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast" aria-label="Close" style="opacity: 0.8;"></button>
-                    </div>
-                    <div class="toast-progress" style="position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: rgba(255,255,255,0.3); border-radius: 0 0 15px 15px; overflow: hidden;">
-                        <div class="toast-progress-bar" style="height: 100%; background: rgba(255,255,255,0.6); width: 100%; animation: progressBar 5s linear;"></div>
+                        <button type="button" class="btn-close btn-close-white ms-2" style="font-size: 0.7rem; opacity: 0.7;" 
+                                onclick="removeToast('${toastId}')"></button>
+                        <div style="position: absolute; bottom: 0; left: 0; height: 3px; background: rgba(255,255,255,0.4); width: 100%; border-radius: 0 0 12px 12px; overflow: hidden;">
+                            <div id="${toastId}-progress" style="height: 100%; background: white; width: 100%;"></div>
+                        </div>
                     </div>
                 </div>
             `;
 
-            // Agregar estilos de animación si no existen
-            if (!document.getElementById('toast-animations')) {
-                const style = document.createElement('style');
-                style.id = 'toast-animations';
-                style.textContent = `
-                    @keyframes slideInRight {
-                        from {
-                            transform: translateX(400px);
-                            opacity: 0;
-                        }
-                        to {
-                            transform: translateX(0);
-                            opacity: 1;
-                        }
-                    }
-                    @keyframes fadeOut {
-                        from {
-                            opacity: 1;
-                            transform: translateX(0);
-                        }
-                        to {
-                            opacity: 0;
-                            transform: translateX(400px);
-                        }
-                    }
-                    @keyframes progressBar {
-                        from {
-                            width: 100%;
-                        }
-                        to {
-                            width: 0%;
-                        }
-                    }
-                    .toast-custom:hover .toast-progress-bar {
-                        animation-play-state: paused;
-                    }
-                `;
-                document.head.appendChild(style);
+            const toastWrapper = document.createElement('div');
+            toastWrapper.innerHTML = toastHtml;
+            const toastElement = toastWrapper.firstElementChild;
+            container.appendChild(toastElement);
+
+            // Animación de barra de progreso y auto-eliminación
+            const progressBar = document.getElementById(`${toastId}-progress`);
+            const duration = 4000;
+            const startTime = Date.now();
+
+            function updateProgress() {
+                const elapsed = Date.now() - startTime;
+                const remaining = Math.max(0, 100 - (elapsed / duration) * 100);
+                if (progressBar) progressBar.style.width = remaining + '%';
+
+                if (elapsed < duration) {
+                    requestAnimationFrame(updateProgress);
+                } else {
+                    removeToast(toastId);
+                }
             }
 
-            const toastElement = $(toastHtml);
-            $('body').append(toastElement);
+            requestAnimationFrame(updateProgress);
+        }
 
-            const toast = new bootstrap.Toast(toastElement[0], { delay: 5000, animation: true });
-            toast.show();
+        function removeToast(id) {
+            const toast = document.getElementById(id);
+            if (toast) {
+                toast.style.animation = 'fadeOut 0.4s forwards';
+                toast.addEventListener('animationend', (e) => {
+                    if (e.animationName === 'fadeOut') toast.remove();
+                });
+            }
+        }
 
-            toastElement.on('hidden.bs.toast', function() {
-                toastElement.remove();
-            });
+        // ── CAROUSEL FUNCTIONS ───────────────────────────────────────────
+        function moveCarousel(productId, direction) {
+            const carousel = document.getElementById(`carousel-${productId}`);
+            if (!carousel) return;
+            const track = carousel.querySelector('.eco-carousel__track');
+            const images = track.querySelectorAll('.eco-carousel__img');
+            const dots = carousel.querySelectorAll('.eco-carousel__dot');
+            
+            let activeIndex = Array.from(images).findIndex(img => img.classList.contains('active'));
+            if (activeIndex === -1) activeIndex = 0;
+            
+            images[activeIndex].classList.remove('active');
+            if (dots[activeIndex]) dots[activeIndex].classList.remove('active');
+            
+            activeIndex = (activeIndex + direction + images.length) % images.length;
+            
+            images[activeIndex].classList.add('active');
+            if (dots[activeIndex]) dots[activeIndex].classList.add('active');
+            
+            track.style.transform = `translateX(-${activeIndex * 100}%)`;
+        }
+
+        function setCarousel(productId, index) {
+            const carousel = document.getElementById(`carousel-${productId}`);
+            if (!carousel) return;
+            const track = carousel.querySelector('.eco-carousel__track');
+            const images = track.querySelectorAll('.eco-carousel__img');
+            const dots = carousel.querySelectorAll('.eco-carousel__dot');
+            
+            images.forEach(img => img.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            
+            images[index].classList.add('active');
+            if (dots[index]) dots[index].classList.add('active');
+            
+            track.style.transform = `translateX(-${index * 100}%)`;
+        }
+
+        // Estilos de animación globales
+        if (!document.getElementById('toast-styles-global')) {
+            const style = document.createElement('style');
+            style.id = 'toast-styles-global';
+            style.textContent = `
+                @keyframes slideInRight {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes fadeOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(50px); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
         }
     </script>
 </body>

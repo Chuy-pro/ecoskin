@@ -11,7 +11,10 @@
                 <label for="name" class="form-label">Nombre</label>
                 <input name="name" type="text"
                     class="form-control {{ $errors->has('name')? 'is-invalid' : ''}}" id="name"
-                    value="{{ old('name', $user->name ?? '') }}" required maxlength="255">
+                    value="{{ old('name', $user->name ?? '') }}" 
+                    pattern="[a-zA-Z\sñÑáéíóúÁÉÍÓÚ]+"
+                    title="El nombre solo debe contener letras y espacios"
+                    required maxlength="255">
                 <div class="invalid-feedback">
                     {{ isset($errors) && $errors->has('name') ? $errors->first('name') : 'Campo requerido.' }}
                 </div>

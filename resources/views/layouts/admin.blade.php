@@ -139,6 +139,9 @@
             <a href="{{ route('admin.products.index') }}" class="nav-admin-link {{ request()->routeIs('admin.products.*') ? 'active' : '' }}">
                 <i class="bi bi-box-seam"></i> Productos
             </a>
+            <a href="{{ route('admin.categories.index') }}" class="nav-admin-link {{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
+                <i class="bi bi-tags"></i> Categorías
+            </a>
             <a href="{{ route('admin.users.index') }}" class="nav-admin-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
                 <i class="bi bi-people"></i> Usuarios
             </a>
@@ -183,6 +186,37 @@
     </main>
 
     <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const Toast = Swal.mixin({
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true,
+            });
+
+            @if(session('success'))
+                Toast.fire({
+                    icon: 'success',
+                    title: "{{ session('success') }}"
+                });
+            @endif
+
+            @if(session('error'))
+                Swal.fire({
+                    icon: 'error',
+                    title: '¡Error!',
+                    text: "{{ session('error') }}",
+                    confirmButtonColor: '#58624A',
+                });
+            @endif
+        });
+    </script>
+
     @stack('scripts')
 </body>
 </html>

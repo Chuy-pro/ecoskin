@@ -93,26 +93,13 @@
                class="eco-cat-pill {{ !request('category') ? 'active' : '' }}">
                 <i class="bi bi-grid-fill me-1"></i> Todos
             </a>
-            <a href="{{ route('welcome') }}?category=balsamos{{ $search ? '&search='.$search : '' }}"
-               class="eco-cat-pill {{ request('category') === 'balsamos' ? 'active' : '' }}">
-                <i class="bi bi-droplet-half me-1"></i> Bálsamos
-            </a>
-            <a href="{{ route('welcome') }}?category=mascarillas_polvo{{ $search ? '&search='.$search : '' }}"
-               class="eco-cat-pill {{ request('category') === 'mascarillas_polvo' ? 'active' : '' }}">
-                <i class="bi bi-stars me-1"></i> Mascarillas en Polvo
-            </a>
-            <a href="{{ route('welcome') }}?category=cremas_faciales{{ $search ? '&search='.$search : '' }}"
-               class="eco-cat-pill {{ request('category') === 'cremas_faciales' ? 'active' : '' }}">
-                <i class="bi bi-brightness-high me-1"></i> Cremas Faciales
-            </a>
-            <a href="{{ route('welcome') }}?category=cremas_corporales{{ $search ? '&search='.$search : '' }}"
-               class="eco-cat-pill {{ request('category') === 'cremas_corporales' ? 'active' : '' }}">
-                <i class="bi bi-heart-pulse me-1"></i> Cremas Corporales
-            </a>
-            <a href="{{ route('welcome') }}?category=jabones{{ $search ? '&search='.$search : '' }}"
-               class="eco-cat-pill {{ request('category') === 'jabones' ? 'active' : '' }}">
-                <i class="bi bi-gem me-1"></i> Jabones
-            </a>
+            @foreach($globalCategories ?? [] as $category)
+                <a href="{{ route('welcome') }}?category={{ $category->slug }}{{ $search ? '&search='.$search : '' }}"
+                   class="eco-cat-pill {{ request('category') === $category->slug ? 'active' : '' }}">
+                    <i class="bi {{ $category->getIcon() }} me-1"></i> {{ $category->name }}
+                </a>
+            @endforeach
+        </div>
     </div>
 </div>
 
@@ -260,8 +247,10 @@
             <span class="eco-section-heading__line"></span>
             <h2 class="eco-section-heading__title">
                 @if(request('category'))
-                    @php $catLabels=['balsamos'=>'Bálsamos','mascarillas_polvo'=>'Mascarillas en Polvo','cremas_faciales'=>'Cremas Faciales','cremas_corporales'=>'Cremas Corporales','jabones'=>'Jabones']; @endphp
-                    {{ $catLabels[request('category')] ?? 'Productos' }}
+                    @php 
+                        $currentCategory = ($globalCategories ?? collect())->firstWhere('slug', request('category'));
+                    @endphp
+                    {{ $currentCategory ? $currentCategory->name : 'Productos' }}
                 @elseif($search)
                     Resultados de búsqueda
                 @else
@@ -277,26 +266,12 @@
                class="eco-cat-pill {{ !request('category') ? 'active' : '' }}">
                 <i class="bi bi-grid-fill me-1"></i> Todos
             </a>
-            <a href="{{ route('welcome') }}?category=balsamos{{ $search ? '&search='.$search : '' }}"
-               class="eco-cat-pill {{ request('category') === 'balsamos' ? 'active' : '' }}">
-                <i class="bi bi-droplet-half me-1"></i> Bálsamos
-            </a>
-            <a href="{{ route('welcome') }}?category=mascarillas_polvo{{ $search ? '&search='.$search : '' }}"
-               class="eco-cat-pill {{ request('category') === 'mascarillas_polvo' ? 'active' : '' }}">
-                <i class="bi bi-stars me-1"></i> Mascarillas en Polvo
-            </a>
-            <a href="{{ route('welcome') }}?category=cremas_faciales{{ $search ? '&search='.$search : '' }}"
-               class="eco-cat-pill {{ request('category') === 'cremas_faciales' ? 'active' : '' }}">
-                <i class="bi bi-brightness-high me-1"></i> Cremas Faciales
-            </a>
-            <a href="{{ route('welcome') }}?category=cremas_corporales{{ $search ? '&search='.$search : '' }}"
-               class="eco-cat-pill {{ request('category') === 'cremas_corporales' ? 'active' : '' }}">
-                <i class="bi bi-heart-pulse me-1"></i> Cremas Corporales
-            </a>
-            <a href="{{ route('welcome') }}?category=jabones{{ $search ? '&search='.$search : '' }}"
-               class="eco-cat-pill {{ request('category') === 'jabones' ? 'active' : '' }}">
-                <i class="bi bi-gem me-1"></i> Jabones
-            </a>
+            @foreach($globalCategories ?? [] as $category)
+                <a href="{{ route('welcome') }}?category={{ $category->slug }}{{ $search ? '&search='.$search : '' }}"
+                   class="eco-cat-pill {{ request('category') === $category->slug ? 'active' : '' }}">
+                    <i class="bi {{ $category->getIcon() }} me-1"></i> {{ $category->name }}
+                </a>
+            @endforeach
         </div>
 
 
@@ -305,15 +280,39 @@
                 @foreach($products as $product)
                     <div class="eco-card product-item">
 
-                        <!-- Imagen -->
-                        <div class="eco-card__img-wrap">
-                            @if($product->hasImage())
-                                <img src="{{ $product->image_url }}"
-                                     alt="{{ $product->name }}"
-                                     class="eco-card__img">
-                            @else
-                                <div class="eco-card__img-placeholder">
-                                    <i class="bi bi-flower2"></i>
+                        <!-- Imagen / Carrusel -->
+                        <div class="eco-card__img-wrap eco-carousel" id="carousel-{{ $product->id }}" 
+                             onclick="window.location.href='{{ route('products.show', $product) }}'" 
+                             style="cursor: pointer;">
+                            @php $allImages = $product->all_images; @endphp
+                            
+                            <div class="eco-carousel__track">
+                                @if(count($allImages) > 0)
+                                    @foreach($allImages as $index => $imgUrl)
+                                        <img src="{{ $imgUrl }}" 
+                                             alt="{{ $product->name }}" 
+                                             class="eco-carousel__img {{ $index === 0 ? 'active' : '' }}"
+                                             data-index="{{ $index }}">
+                                    @endforeach
+                                @else
+                                    <div class="eco-card__img-placeholder">
+                                        <i class="bi bi-flower2"></i>
+                                    </div>
+                                @endif
+                            </div>
+
+                            @if(count($allImages) > 1)
+                                <button class="eco-carousel__btn eco-carousel__btn--prev" onclick="event.stopPropagation(); moveCarousel({{ $product->id }}, -1)" title="Anterior">
+                                    <i class="bi bi-chevron-left"></i>
+                                </button>
+                                <button class="eco-carousel__btn eco-carousel__btn--next" onclick="event.stopPropagation(); moveCarousel({{ $product->id }}, 1)" title="Siguiente">
+                                    <i class="bi bi-chevron-right"></i>
+                                </button>
+                                <div class="eco-carousel__dots">
+                                    @foreach($allImages as $index => $imgUrl)
+                                        <span class="eco-carousel__dot {{ $index === 0 ? 'active' : '' }}" 
+                                              onclick="event.stopPropagation(); setCarousel({{ $product->id }}, {{ $index }})"></span>
+                                    @endforeach
                                 </div>
                             @endif
 
@@ -326,43 +325,36 @@
                             </button>
                         </div>
 
-                        <!-- Cuerpo -->
+                        <!-- Info -->
                         <div class="eco-card__body">
-                            <h6 class="eco-card__name">{{ Str::limit($product->name, 50) }}</h6>
+                            <h3 class="eco-card__title">
+                                <a href="{{ route('products.show', $product) }}" class="text-decoration-none text-charcoal">
+                                    {{ $product->name }}
+                                </a>
+                            </h3>
                             <p class="eco-card__desc">{{ Str::limit($product->description, 75) }}</p>
 
-                            <!-- Estrellas -->
-                            <div class="eco-card__stars">
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-fill"></i>
-                                <i class="bi bi-star-half"></i>
-                                <small>(4.5)</small>
-                            </div>
-
-                                <!-- Precio y Stock -->
-                                <div class="eco-card__footer">
-                                    <div class="eco-card__price-block">
-                                        <div class="d-flex flex-column">
-                                            <span class="eco-card__price-old">${{ number_format($product->price * 1.15, 2) }}</span>
-                                            <span class="eco-card__price">${{ number_format($product->price, 2) }}</span>
-                                        </div>
-                                        <div class="ms-3 text-end">
-                                            @if($product->stock > 0)
-                                                <small class="text-success fw-bold d-block" style="font-size: 0.75rem;">{{ $product->stock }} <br>unidades</small>
-                                            @else
-                                                <span class="badge bg-danger" style="font-size: 0.65rem;">Agotado</span>
-                                            @endif
-                                        </div>
+                            <div class="eco-card__footer">
+                                <div class="eco-card__price-row">
+                                    <div class="d-flex flex-column">
+                                        <span class="eco-card__price-old" style="font-size: 0.75rem; opacity: 0.6; text-decoration: line-through;">${{ number_format($product->price * 1.15, 2) }}</span>
+                                        <span class="eco-card__price">${{ number_format($product->price, 2) }}</span>
                                     </div>
-                                    <button class="eco-card__btn-cart"
-                                            {{ $product->stock <= 0 ? 'disabled' : '' }}
-                                            onclick="addToCartFromWelcome({{ $product->id }}, '{{ addslashes($product->name) }}', {{ $product->price }}, '{{ $product->hasImage() ? $product->image_url : '' }}', {{ $product->stock }})">
-                                        <i class="bi {{ $product->stock > 0 ? 'bi-cart-plus-fill' : 'bi-slash-circle' }}"></i>
-                                        <span>{{ $product->stock > 0 ? 'Agregar' : 'Sin Stock' }}</span>
-                                    </button>
+                                    <div class="text-end">
+                                        @if($product->stock > 0)
+                                            <span class="eco-card__stock text-success">Disponible: {{ $product->stock }}</span>
+                                        @else
+                                            <span class="badge bg-danger" style="font-size: 0.65rem;">Agotado</span>
+                                        @endif
+                                    </div>
                                 </div>
+                                <button class="btn btn-tan-premium btn-rounded-pill w-100 py-2"
+                                        {{ $product->stock <= 0 ? 'disabled' : '' }}
+                                        onclick="addToCartWithFeedback(this, {{ $product->id }}, '{{ addslashes($product->name) }}', {{ $product->price }}, '{{ $product->hasImage() ? $product->image_url : '' }}', {{ $product->stock }})">
+                                    <i class="bi {{ $product->stock > 0 ? 'bi-cart-plus-fill' : 'bi-slash-circle' }} fs-5"></i>
+                                    <span>{{ $product->stock > 0 ? 'Agregar al Carrito' : 'Sin Stock' }}</span>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 @endforeach
@@ -727,161 +719,8 @@
     letter-spacing: 0.02em;
 }
 
-/* Grid */
-.eco-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 1.75rem;
-}
-
-/* Card */
-.eco-card {
-    background: white;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 2px 12px rgba(45,45,38,0.06);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    animation: ecoFadeUp 0.5s ease forwards;
-    opacity: 0;
-    display: flex;
-    flex-direction: column;
-}
-.eco-card:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 32px rgba(45,45,38,0.12);
-}
-
-.eco-card__img-wrap {
-    position: relative;
-    height: 220px;
-    background: var(--color-cream);
-    overflow: hidden;
-}
-.eco-card__img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-}
-.eco-card:hover .eco-card__img { transform: scale(1.06); }
-
-.eco-card__img-placeholder {
-    width: 100%; height: 100%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 4rem;
-    color: var(--color-sage);
-    opacity: 0.5;
-    background: linear-gradient(135deg, var(--color-cream) 0%, #d8ddd2 100%);
-}
-
-.eco-card__badge {
-    position: absolute;
-    top: 12px; left: 12px;
-    background: var(--color-forest);
-    color: var(--color-cream);
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    padding: 0.25rem 0.7rem;
-    border-radius: 50px;
-}
-
-.eco-card__fav {
-    position: absolute;
-    top: 10px; right: 10px;
-    width: 36px; height: 36px;
-    background: rgba(255,255,255,0.9);
-    border: none;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer;
-    font-size: 0.95rem;
-    color: var(--color-sage);
-    backdrop-filter: blur(4px);
-    transition: all 0.25s;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-.eco-card__fav:hover { color: #c0392b; transform: scale(1.1); }
-.eco-card__fav.active { color: #c0392b; }
-
-.eco-card__body {
-    padding: 1.25rem 1.25rem 1.1rem;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.eco-card__name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: var(--color-charcoal);
-    margin-bottom: 0.4rem;
-    line-height: 1.3;
-}
-
-.eco-card__desc {
-    font-size: 0.82rem;
-    color: var(--color-sage);
-    line-height: 1.5;
-    margin-bottom: 0.75rem;
-    flex: 1;
-}
-
-.eco-card__stars {
-    color: var(--color-tan);
-    font-size: 0.78rem;
-    margin-bottom: 1rem;
-}
-.eco-card__stars small { color: var(--color-sage); margin-left: 0.25rem; }
-
-.eco-card__footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    border-top: 1px solid rgba(162,165,141,0.2);
-    padding-top: 0.9rem;
-}
-
-.eco-card__price-block { display: flex; flex-direction: column; }
-.eco-card__price-old {
-    font-size: 0.78rem;
-    color: var(--color-sage);
-    text-decoration: line-through;
-    line-height: 1;
-}
-.eco-card__price {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.35rem;
-    font-weight: 600;
-    color: var(--color-forest);
-    line-height: 1;
-}
-
-.eco-card__btn-cart {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    background: var(--color-forest);
-    color: var(--color-cream);
-    border: none;
-    border-radius: 50px;
-    padding: 0.55rem 1.1rem;
-    font-family: 'Jost', sans-serif;
-    font-size: 0.82rem;
-    font-weight: 500;
-    letter-spacing: 0.03em;
-    cursor: pointer;
-    transition: background 0.3s, transform 0.2s;
-    white-space: nowrap;
-}
-.eco-card__btn-cart:hover {
-    background: var(--color-charcoal);
-    transform: translateY(-1px);
-}
-
-/* ── EMPTY STATE ──────────────────────────────────────────── */
-.eco-empty {
+    /* Redundant card, grid and carousel styles removed - now using global styles in app.blade.php */
+    .eco-catalog {
     text-align: center;
     padding: 5rem 2rem;
     background: white;

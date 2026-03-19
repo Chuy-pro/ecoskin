@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 // use App\Http\Requests\ProductStoreRequest;
 // use App\Http\Requests\ProductUpdateRequest;
 use App\Models\Product;
+use App\Models\Category;
 use App\Services\FileService;
 // use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -43,11 +44,13 @@ class ProductController extends Controller
         // Filtro por categoría
         $category = $request->input('category', '');
         if (!empty($category)) {
-            $query->where('category', $category);
+            $query->whereHas('categories', function($q) use ($category) {
+                $q->where('slug', $category);
+            });
         }
 
-        // Obtener productos con paginación (20 por página)
-        $products = $query->orderBy('created_at', 'desc')->paginate(20);
+        // Obtener productos con paginación (20 por página) y cargar su galería y categorías
+        $products = $query->with(['images', 'categories'])->orderBy('created_at', 'desc')->paginate(20);
 
         // Mantener parámetros de búsqueda y categoría en paginación
         $products->appends($request->all());
@@ -56,6 +59,33 @@ class ProductController extends Controller
             'products' => $products,
             'search' => $search,
             'category' => $category,
+        ]);
+    }
+
+    /**
+     * Mostrar vista de detalle profesional de un producto
+     */
+    public function show(Product $product)
+    {
+        $product->load(['images', 'categories']);
+        
+        // Categorías amigables (dinámicas)
+        $friendlyCategories = Category::pluck('name', 'slug')->toArray();
+
+        // Productos relacionados (usando la relación pivot para mayor precisión)
+        $relatedProducts = Product::whereHas('categories', function($q) use ($product) {
+                $q->whereIn('categories.id', $product->categories->pluck('id'));
+            })
+            ->where('id', '!=', $product->id)
+            ->with('images')
+            ->limit(4)
+            ->get();
+
+        return view('products.show', [
+            'product' => $product,
+            'categoryName' => $friendlyCategories[$product->category] ?? $product->category,
+            'allImages' => $product->all_images,
+            'relatedProducts' => $relatedProducts
         ]);
     }
 
@@ -99,12 +129,15 @@ class ProductController extends Controller
                 );
             }
 
+            // obtener slugs dinámicos para validación
+            $categorySlugs = Category::pluck('slug')->implode(',');
+
             // validar los inputs del request incluyendo imagen
             $validated = $request->validate([
                 "name" => "required|string|max:40",
                 "price" => "required|numeric|min:1|max:9999999",
                 "description" => "required|string",
-                "category" => "nullable|string|in:balsamos,mascarillas_polvo,cremas_faciales,cremas_corporales,jabones",
+                "category" => "nullable|string|in:" . $categorySlugs,
                 "image" => "nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:5120",
             ]);
 

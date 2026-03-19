@@ -492,10 +492,16 @@
                     <p id="cartHeaderSubtitle">Cargando productos...</p>
                 </div>
             </div>
-            <a href="{{ route('home') }}" class="btn-back">
-                <i class="bi bi-arrow-left-circle-fill"></i>
-                Regresar al Catálogo
-            </a>
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="{{ route('orders.index') }}" class="btn-back" style="background: white; border-color: var(--color-sage); color: var(--color-charcoal);">
+                    <i class="bi bi-clock-history"></i>
+                    Ver mis compras
+                </a>
+                <a href="{{ route('home') }}" class="btn-back">
+                    <i class="bi bi-arrow-left-circle-fill"></i>
+                    Regresar al Catálogo
+                </a>
+            </div>
         </div>
 
         {{-- Contenido dinámico --}}
@@ -536,7 +542,15 @@ function cp_changeQty(productId, delta) {
     var item = cart.find(function(i) { return i.id === productId; });
     if (!item) return;
 
-    item.quantity += delta;
+    var newQty = item.quantity + delta;
+    var stock = item.stock || 999;
+
+    if (delta > 0 && newQty > stock) {
+        cp_toast('Lo sentimos, no hay más stock disponible (' + stock + ' máx.)', 'danger');
+        return;
+    }
+
+    item.quantity = newQty;
 
     if (item.quantity <= 0) {
         cp_removeItem(productId);
@@ -630,7 +644,7 @@ function cp_renderPage() {
                         '<i class="bi bi-dash"></i>' +
                     '</button>' +
                     '<span class="qty-value">' + item.quantity + '</span>' +
-                    '<button class="btn-qty" onclick="cp_changeQty(' + item.id + ', 1)" title="Aumentar cantidad">' +
+                    '<button class="btn-qty" onclick="cp_changeQty(' + item.id + ', 1)" title="Aumentar cantidad"' + (item.quantity >= (item.stock || 999) ? ' disabled style="opacity:0.5; cursor:not-allowed;"' : '') + '>' +
                         '<i class="bi bi-plus"></i>' +
                     '</button>' +
                 '</div>' +

@@ -19,6 +19,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        \Illuminate\Support\Facades\View::composer(
+            ['layouts.app', 'welcome-simple', 'home'],
+            function ($view) {
+                $view->with('globalCategories', \App\Models\Category::all());
+            }
+        );
     }
 }

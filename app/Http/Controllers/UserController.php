@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 
 class UserController extends Controller
 {
@@ -40,18 +41,30 @@ class UserController extends Controller
             $id = $request->input("id", null);
 
             $rules = [
-                "name" => "required|string|max:255",
+                "name" => ["required", "string", "max:255", "regex:/^[a-zA-Z\sñÑáéíóúÁÉÍÓÚ]+$/u"],
                 "email" => ["required", "string", "email", "max:255", Rule::unique('users')->ignore($id)],
             ];
 
             if (!$id) {
-                $rules["password"] = "required|string|min:8|confirmed";
+                $rules["password"] = [
+                    "required", 
+                    "string", 
+                    "confirmed",
+                    Password::min(8)->letters()->mixedCase()->numbers()->symbols()
+                ];
             }
             else {
-                $rules["password"] = "nullable|string|min:8|confirmed";
+                $rules["password"] = [
+                    "nullable", 
+                    "string", 
+                    "confirmed",
+                    Password::min(8)->letters()->mixedCase()->numbers()->symbols()
+                ];
             }
 
-            $validated = $request->validate($rules);
+            $validated = $request->validate($rules, [
+                'name.regex' => 'El nombre solo puede contener letras y espacios.'
+            ]);
 
             if ($id) {
                 // Actualizar usuario existente
@@ -153,16 +166,23 @@ class UserController extends Controller
         $user = auth()->user();
 
         $rules = [
-            'name' => 'required|string|max:255',
+            'name' => ['required', 'string', 'max:255', 'regex:/^[a-zA-Z\sñÑáéíóúÁÉÍÓÚ]+$/u'],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
             'avatar' => 'nullable|image|max:2048',
         ];
 
         if ($request->filled('password')) {
-            $rules['password'] = 'required|string|min:8|confirmed';
+            $rules['password'] = [
+                'required', 
+                'string', 
+                'confirmed',
+                Password::min(8)->letters()->mixedCase()->numbers()->symbols()
+            ];
         }
 
-        $validated = $request->validate($rules);
+        $validated = $request->validate($rules, [
+            'name.regex' => 'El nombre solo puede contener letras y espacios.'
+        ]);
 
         $user->name = $validated['name'];
         $user->email = $validated['email'];
@@ -201,10 +221,17 @@ class UserController extends Controller
     {
         $user = auth()->user();
 
+        // Administrators cannot delete their own account from the profile page
+        if ($user->hasRole('admin')) {
+            return redirect()->route('profile')
+                ->with('error', 'Los administradores no pueden eliminar su propia cuenta. Contacta a otro administrador si necesitas hacer esto.');
+        }
+
         if ($user->avatar) {
             $this->fileService->delete($user->avatar);
         }
 
+        auth()->logout();
         $user->delete();
 
         return redirect('/')->with('success', 'Tu cuenta ha sido eliminada permanentemente.');

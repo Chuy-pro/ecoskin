@@ -80,6 +80,14 @@
                     <iframe id="ticketFrame" src="{{ route('checkout.ticket.print', $order->id) }}" style="display:none;"></iframe>
 
                     <script>
+                        // Limpiar el carrito local al cargar la página de éxito
+                        document.addEventListener('DOMContentLoaded', function() {
+                            if (typeof saveCart === 'function') {
+                                saveCart([]);
+                                console.log('Cart cleared on success');
+                            }
+                        });
+
                         function printReceipt(event) {
                             handlePrint('receiptFrame', event);
                         }

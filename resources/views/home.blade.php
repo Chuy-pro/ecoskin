@@ -155,43 +155,73 @@
         font-size: 1.6rem;
         color: var(--color-tan);
     }
-
-    .product-card {
-        background: white;
-        border-radius: 15px;
-        overflow: hidden;
-        transition: all 0.3s ease;
-        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-        height: 100%;
-        border: none;
-        display: flex;
-        flex-direction: column;
-    }
-
-    .product-card:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
-    }
-
-    .product-image {
-        height: 220px;
-        background: linear-gradient(135deg, var(--color-cream) 0%, #d8ddd2 100%);
-        display: flex;
-        align-items: center;
-        justify-content: center;
+    /* Redundant styles removed - now using global eco-card and eco-grid in app.blade.php */
+    
+    /* ── CAROUSEL ─────────────────────────────────────────────── */
+    .eco-carousel {
         position: relative;
         overflow: hidden;
     }
-
-    .product-image img {
+    .eco-carousel__track {
+        display: flex;
+        transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        height: 100%;
+    }
+    .eco-carousel__img {
+        flex: 0 0 100%;
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 0.3s ease;
     }
+    .eco-carousel__btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(4px);
+        border: none;
+        color: var(--color-charcoal);
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 10;
+        transition: all 0.3s ease;
+        opacity: 0;
+    }
+    .eco-carousel:hover .eco-carousel__btn {
+        opacity: 1;
+    }
+    .eco-carousel__btn:hover {
+        background: var(--color-tan);
+        color: white;
+    }
+    .eco-carousel__btn--prev { left: 8px; }
+    .eco-carousel__btn--next { right: 8px; }
 
-    .product-card:hover .product-image img {
-        transform: scale(1.1);
+    .eco-carousel__dots {
+        position: absolute;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 6px;
+        z-index: 10;
+    }
+    .eco-carousel__dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.4);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .eco-carousel__dot.active {
+        background: var(--color-tan);
+        transform: scale(1.2);
     }
 
     .product-image .no-image {
@@ -199,23 +229,28 @@
         color: rgba(0, 0, 0, 0.1);
     }
 
-    .product-body {
+    .product-details {
         padding: 1.5rem;
         flex: 1;
         display: flex;
         flex-direction: column;
+        transition: background 0.3s ease;
+    }
+    
+    .product-card:hover .product-details {
+        background: var(--color-tan-light);
     }
 
     .product-title {
-        font-size: 1.15rem;
+        font-size: 1.25rem;
         font-weight: 600;
         font-family: 'Cormorant Garamond', serif;
         color: var(--color-charcoal);
         margin-bottom: 0.75rem;
-        display: -webkit-box;
-        -webkit-line-clamp: 2;
-        -webkit-box-orient: vertical;
-        overflow: hidden;
+        transition: color 0.3s ease;
+    }
+    .product-title a:hover {
+        color: var(--color-tan);
     }
 
     .product-description {
@@ -771,17 +806,12 @@
                     <i class="bi bi-grid-fill"></i> Todos
                     <span class="cat-count">{{ $totalProducts }}</span>
                 </a>
-                @foreach($categories as $key => $label)
-                    <a href="{{ route('home', array_merge(request()->except('category', 'page'), ['search' => $search, 'category' => $key])) }}"
-                       class="cat-btn {{ $category === $key ? 'active' : '' }}">
-                        @if($key === 'balsamos') <i class="bi bi-droplet-fill"></i>
-                        @elseif($key === 'mascarillas_polvo') <i class="bi bi-stars"></i>
-                        @elseif($key === 'cremas_faciales') <i class="bi bi-heart-fill"></i>
-                        @elseif($key === 'cremas_corporales') <i class="bi bi-person-fill"></i>
-                        @elseif($key === 'jabones') <i class="bi bi-flower1"></i>
-                        @endif
-                        {{ $label }}
-                        <span class="cat-count">{{ $categoryCounts[$key] ?? 0 }}</span>
+                @foreach($globalCategories ?? [] as $cat)
+                    <a href="{{ route('home', array_merge(request()->except('category', 'page'), ['search' => $search, 'category' => $cat->slug])) }}"
+                       class="cat-btn {{ $category === $cat->slug ? 'active' : '' }}">
+                        <i class="bi {{ $cat->getIcon() }}"></i>
+                        {{ $cat->name }}
+                        <span class="cat-count">{{ $categoryCounts[$cat->slug] ?? 0 }}</span>
                     </a>
                 @endforeach
             </div>
@@ -843,47 +873,78 @@
         </div>
 
         @if($products->count() > 0)
-            <div class="row g-4">
+            <div class="eco-grid">
                 @foreach($products as $product)
-                    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                        <div class="product-card">
-                            <div class="product-image">
-                                @if($product->hasImage())
-                                    <img src="{{ $product->image_url }}" alt="{{ $product->name }}">
+                    <div class="eco-card">
+                        <!-- Imagen / Carrusel -->
+                        <div class="eco-card__img-wrap eco-carousel" id="carousel-{{ $product->id }}" 
+                             onclick="window.location.href='{{ route('products.show', $product) }}'" 
+                             style="cursor: pointer;">
+                            @php $allImages = $product->all_images; @endphp
+                            
+                            <div class="eco-carousel__track">
+                                @if(count($allImages) > 0)
+                                    @foreach($allImages as $index => $imgUrl)
+                                        <img src="{{ $imgUrl }}" 
+                                             alt="{{ $product->name }}" 
+                                             class="eco-carousel__img {{ $index === 0 ? 'active' : '' }}"
+                                             data-index="{{ $index }}">
+                                    @endforeach
                                 @else
-                                    <i class="bi bi-image no-image"></i>
-                                @endif
-                                @if($product->category)
-                                    <span class="product-category-badge">
-                                        {{ $categories[$product->category] ?? $product->category }}
-                                    </span>
+                                    <div class="eco-card__img-placeholder d-flex align-items-center justify-content-center w-100 h-100" style="background: var(--color-cream);">
+                                        <i class="bi bi-flower2" style="font-size: 3rem; color: var(--color-sage); opacity: 0.5;"></i>
+                                    </div>
                                 @endif
                             </div>
-                            <div class="product-body">
-                                <h5 class="product-title">{{ $product->name }}</h5>
-                                <p class="product-description">{{ $product->description }}</p>
-                                <div class="product-footer">
-                                    <div class="product-price">
-                                        <div>
-                                            <div class="price-label">Precio</div>
-                                            <div class="price-tag">${{ number_format($product->price, 2) }}</div>
-                                        </div>
-                                        <div class="text-end">
-                                            @if($product->stock > 0)
-                                                <div class="price-label">Disponible</div>
-                                                <div class="stock-count text-success fw-bold">{{ $product->stock }} unidades</div>
-                                            @else
-                                                <div class="badge bg-danger">Agotado</div>
-                                            @endif
-                                        </div>
-                                    </div>
-                                    <button class="eco-card__btn-cart"
-                                            {{ $product->stock <= 0 ? 'disabled' : '' }}
-                                            onclick="addToCartWithFeedback(this, {{ $product->id }}, '{{ addslashes($product->name) }}', {{ $product->price }}, '{{ $product->hasImage() ? $product->image_url : '' }}', {{ $product->stock }})">
-                                        <i class="bi {{ $product->stock > 0 ? 'bi-cart-plus-fill' : 'bi-slash-circle' }}"></i>
-                                        <span>{{ $product->stock > 0 ? 'Agregar' : 'Sin Stock' }}</span>
-                                    </button>
+
+                            @if(count($allImages) > 1)
+                                <button class="eco-carousel__btn eco-carousel__btn--prev" onclick="event.stopPropagation(); moveCarousel({{ $product->id }}, -1)" title="Anterior">
+                                    <i class="bi bi-chevron-left"></i>
+                                </button>
+                                <button class="eco-carousel__btn eco-carousel__btn--next" onclick="event.stopPropagation(); moveCarousel({{ $product->id }}, 1)" title="Siguiente">
+                                    <i class="bi bi-chevron-right"></i>
+                                </button>
+                                <div class="eco-carousel__dots">
+                                    @foreach($allImages as $index => $imgUrl)
+                                        <span class="eco-carousel__dot {{ $index === 0 ? 'active' : '' }}" 
+                                              onclick="event.stopPropagation(); setCarousel({{ $product->id }}, {{ $index }})"></span>
+                                    @endforeach
                                 </div>
+                            @endif
+
+                            @if($product->category)
+                                <span class="eco-card__badge">
+                                    {{ $categories[$product->category] ?? $product->category }}
+                                </span>
+                            @endif
+                        </div>
+
+                        <!-- Info -->
+                        <div class="eco-card__body">
+                            <h3 class="eco-card__title">
+                                <a href="{{ route('products.show', $product) }}" class="text-decoration-none text-charcoal">
+                                    {{ $product->name }}
+                                </a>
+                            </h3>
+                            <p class="eco-card__desc">{{ Str::limit($product->description, 75) }}</p>
+
+                            <div class="eco-card__footer">
+                                <div class="eco-card__price-row">
+                                    <span class="eco-card__price">${{ number_format($product->price, 2) }}</span>
+                                    <div class="text-end">
+                                        @if($product->stock > 0)
+                                            <span class="eco-card__stock text-success">Disponible: {{ $product->stock }}</span>
+                                        @else
+                                            <span class="badge bg-danger" style="font-size: 0.65rem;">Agotado</span>
+                                        @endif
+                                    </div>
+                                </div>
+                                <button class="btn btn-tan-premium btn-rounded-pill w-100 py-2"
+                                        {{ $product->stock <= 0 ? 'disabled' : '' }}
+                                        onclick="addToCartWithFeedback(this, {{ $product->id }}, '{{ addslashes($product->name) }}', {{ $product->price }}, '{{ $product->hasImage() ? $product->image_url : '' }}', {{ $product->stock }})">
+                                    <i class="bi {{ $product->stock > 0 ? 'bi-cart-plus-fill' : 'bi-slash-circle' }} fs-5"></i>
+                                    <span>{{ $product->stock > 0 ? 'Agregar al Carrito' : 'Sin Stock' }}</span>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -987,58 +1048,6 @@ function addToCartWithFeedback(button, productId, productName, productPrice, pro
             button.innerHTML = originalContent;
             button.disabled = false;
             button.style.opacity = '1';
-        }
-    } catch (error) {
-        console.error('Error al agregar al carrito:', error);
-        button.innerHTML = originalContent;
-        button.disabled = false;
-        button.style.opacity = '1';
-    }
-}
-
-// Función para crear efecto de partículas
-function createCartParticles(button) {
-    const rect = button.getBoundingClientRect();
-    const colors = ['#58624A', '#BA9B72', '#A2A58D', '#2D2D26'];
-
-    for (let i = 0; i < 6; i++) {
-        const particle = document.createElement('div');
-        particle.style.cssText = `
-            position: fixed;
-            width: 8px;
-            height: 8px;
-            background: ${colors[Math.floor(Math.random() * colors.length)]};
-            border-radius: 50%;
-            top: ${rect.top + rect.height / 2}px;
-            left: ${rect.left + rect.width / 2}px;
-            pointer-events: none;
-            z-index: 9999;
-            animation: particleFloat ${0.6 + Math.random() * 0.4}s ease-out forwards;
-        `;
-
-        const angle = (Math.PI * 2 * i) / 6;
-        const distance = 50 + Math.random() * 30;
-        const tx = Math.cos(angle) * distance;
-        const ty = Math.sin(angle) * distance;
-
-        particle.style.setProperty('--tx', tx + 'px');
-        particle.style.setProperty('--ty', ty + 'px');
-
-        document.body.appendChild(particle);
-        setTimeout(() => particle.remove(), 1000);
-    }
-
-    if (!document.getElementById('particle-animation')) {
-        const style = document.createElement('style');
-        style.id = 'particle-animation';
-        style.textContent = `
-            @keyframes particleFloat {
-                0% { transform: translate(0, 0) scale(1); opacity: 1; }
-                100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
-            }
-        `;
-        document.head.appendChild(style);
-    }
-}
+// Redundant carrusel and cart functions removed - now using global versions in app.blade.php
 </script>
 @endsection
