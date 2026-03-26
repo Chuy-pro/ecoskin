@@ -272,16 +272,13 @@ class UserController extends Controller
 
         $data = $data->map(function ($user) {
             $avatarHtml = "";
-            if (
-            $user->avatar &&
-            Storage::disk("public")->exists($user->avatar)
-            ) {
+            if ($user->avatar && file_exists(public_path($user->avatar))) {
                 $avatarHtml =
                     '<img src="' .
-                    asset("storage/" . $user->avatar) .
+                    asset($user->avatar) .
                     '" alt="' .
                     $user->name .
-                    '" class="img-thumbnail" style="width: 50px; height: 50px; object-fit: cover; border-radius: 50%;">';
+                    '" class="img-thumbnail" style="width: 50px; height: 50px; object-fit: cover; border-radius: 50%;" loading="lazy">';
             }
             else {
                 $avatarHtml =

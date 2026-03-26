@@ -26,7 +26,7 @@
                                 <td class="ps-4">
                                     <div class="d-flex align-items-center gap-3">
                                         @if($item->product->image)
-                                            <img src="{{ asset('storage/' . $item->product->image) }}" alt="" style="width: 40px; height: 40px; object-fit: cover; border-radius: 6px;">
+                                            <img src="{{ asset($item->product->image) }}" alt="" style="width: 40px; height: 40px; object-fit: cover; border-radius: 6px;">
                                         @endif
                                         <span>{{ $item->product->name }}</span>
                                     </div>

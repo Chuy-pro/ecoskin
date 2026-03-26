@@ -28,35 +28,39 @@ class UserController extends Controller
 
             // Role badge
             $roleName  = $user->getRoleNames()->first() ?? 'cliente';
-            $roleColor = $roleName === 'admin' ? 'warning' : 'secondary';
+            $roleColor = ($roleName === 'admin' || $roleName === 'alpha_admin') ? 'warning' : 'secondary';
+            if ($roleName === 'alpha_admin') $roleColor = 'danger';
+            
             $alphaBadge = $user->is_alpha ? ' <span class="badge bg-dark">Alpha</span>' : '';
             $roleBadge = '<span class="badge bg-' . $roleColor . ' text-dark">'
-                . ucfirst($roleName) . '</span>' . $alphaBadge;
+                . ucfirst(str_replace('_', ' ', $roleName)) . '</span>' . $alphaBadge;
 
             $selfWarning = $isSelf
                 ? '<span class="text-muted small fst-italic"><i class="bi bi-person-check me-1"></i>Tú</span>'
                 : '';
 
+            // Rol Admin o Alpha?
+            $isTargetAdmin = $user->hasAnyRole(['admin', 'alpha_admin']) || $user->is_alpha;
+            
             // Solo el Alpha puede editar a otros admins, o el propio admin a sí mismo
-            $isAdmin = $user->hasRole('admin');
-            $canEdit = $isSelf || !$isAdmin || $currentUser->is_alpha;
+            $canEdit = $isSelf || !$isTargetAdmin || $currentUser->is_alpha;
 
             $editBtn = $canEdit ?
                 '<button type="button" class="btn btn-sm btn-outline-info me-1 edit-user-btn" title="Editar" data-id="' . $user->id . '">'
                 . '<i class="bi bi-pencil-square"></i></button>' : '';
 
-            $toggleBtn = ($isSelf || $user->is_alpha || ($isAdmin && !$currentUser->is_alpha)) ? '' :
+            $toggleBtn = ($isSelf || $user->is_alpha || ($isTargetAdmin && !$currentUser->is_alpha)) ? '' :
                 '<button type="button" class="btn btn-sm btn-outline-primary me-1" onclick="toggleUserStatus(' . $user->id . ')">'
                 . $btnToggle . '</button>';
 
             // Solo el Alpha puede cambiar roles de admin, o asignar rol admin
-            $canChangeRole = !$isSelf && ($roleName !== 'admin' || $currentUser->is_alpha);
+            $canChangeRole = !$isSelf && (!$isTargetAdmin || $currentUser->is_alpha);
             $roleBtn = $canChangeRole ?
                 '<button class="btn btn-sm btn-outline-warning" title="Cambiar Rol" onclick="changeRole(' . $user->id . ', \'' . $roleName . '\')">'
                 . '<i class="bi bi-person-gear"></i></button>' : '';
 
             // Los admin no se pueden borrar (según requerimiento)
-            $isDeletable = !$isSelf && $roleName !== 'admin' && !$user->is_alpha;
+            $isDeletable = !$isSelf && !$isTargetAdmin;
             $deleteBtn = $isDeletable ?
                 '<button class="btn btn-sm btn-outline-danger ms-1" title="Eliminar" onclick="deleteUser(' . $user->id . ')">'
                 . '<i class="bi bi-trash"></i></button>' : '';
@@ -76,9 +80,12 @@ class UserController extends Controller
 
     public function toggleStatus(User $user)
     {
-        // Prevent self-deactivation or alpha deactivation
-        if ($user->id === auth()->id() || $user->is_alpha) {
-            return response()->json(['success' => false, 'message' => 'No puedes cambiar el estado de este usuario.'], 403);
+        $currentUser = auth()->user();
+        $isTargetAdmin = $user->hasAnyRole(['admin', 'alpha_admin']) || $user->is_alpha;
+
+        // Prevent self-deactivation, alpha deactivation, or admin deactivation by non-alpha
+        if ($user->id === $currentUser->id || $user->is_alpha || ($isTargetAdmin && !$currentUser->is_alpha)) {
+            return response()->json(['success' => false, 'message' => 'No tienes permiso para cambiar el estado de este usuario.'], 403);
         }
 
         $user->is_active = !$user->is_active;
@@ -104,7 +111,7 @@ class UserController extends Controller
         }
 
         // Si el usuario ya es admin y se le quiere quitar, solo el Alpha puede hacerlo si es otro admin
-        if ($user->hasRole('admin') && !$currentUser->is_alpha) {
+        if ($user->hasAnyRole(['admin', 'alpha_admin']) && !$currentUser->is_alpha) {
              return response()->json(['success' => false, 'message' => 'Solo el Administrador Alfa puede revocar el rol de administrador.'], 403);
         }
 
@@ -122,12 +129,24 @@ class UserController extends Controller
             return response()->json(['success' => false, 'message' => 'Solo el Administrador Alfa puede editar a otros administradores.'], 403);
         }
 
+        // Determinar si el usuario actual puede cambiar la contraseña del usuario objetivo:
+        // - Alpha Admin: puede cambiar la contraseña de TODOS
+        // - Admin regular: solo puede cambiar su propia contraseña (no la del Alpha ni la de otros admins)
+        $targetIsAlpha   = $user->is_alpha;
+        $targetIsAdmin   = $user->hasAnyRole(['admin', 'alpha_admin']);
+        $currentIsAlpha  = $currentUser->is_alpha;
+
+        $canChangePassword = $currentIsAlpha
+            || ($user->id === $currentUser->id)
+            || (!$targetIsAlpha && !$targetIsAdmin);
+
         return response()->json([
             'success' => true,
             'user' => [
-                'id' => $user->id,
-                'name' => $user->name,
-                'email' => $user->email,
+                'id'                  => $user->id,
+                'name'                => $user->name,
+                'email'               => $user->email,
+                'can_change_password' => $canChangePassword,
             ]
         ]);
     }
@@ -136,17 +155,39 @@ class UserController extends Controller
     {
         $currentUser = auth()->user();
 
-        // Check if regular admin is trying to update another admin
-        if ($user->hasRole('admin') && !$currentUser->is_alpha && $user->id !== $currentUser->id) {
+        // Bloquear edición de otro admin si no eres Alpha
+        if ($user->hasAnyRole(['admin', 'alpha_admin']) && !$currentUser->is_alpha && $user->id !== $currentUser->id) {
             return response()->json(['success' => false, 'message' => 'Solo el Administrador Alfa puede editar a otros administradores.'], 403);
         }
 
-        $request->validate([
+        // Verificar permisos de cambio de contraseña
+        $targetIsAlpha  = $user->is_alpha;
+        $targetIsAdmin  = $user->hasAnyRole(['admin', 'alpha_admin']);
+        $currentIsAlpha = $currentUser->is_alpha;
+        $isSelf         = $user->id === $currentUser->id;
+
+        $canChangePassword = $currentIsAlpha || $isSelf || (!$targetIsAlpha && !$targetIsAdmin);
+
+        $rules = [
             'name'  => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $user->id,
-        ]);
+        ];
 
-        $user->update($request->only('name', 'email'));
+        if ($request->filled('password')) {
+            if (!$canChangePassword) {
+                return response()->json(['success' => false, 'message' => 'No tienes permiso para cambiar la contraseña de este usuario.'], 403);
+            }
+            $rules['password'] = 'required|string|min:8|confirmed';
+        }
+
+        $request->validate($rules);
+
+        $data = $request->only('name', 'email');
+        if ($request->filled('password') && $canChangePassword) {
+            $data['password'] = bcrypt($request->password);
+        }
+
+        $user->update($data);
 
         return response()->json(['success' => true, 'message' => 'Usuario actualizado correctamente.']);
     }
@@ -158,14 +199,17 @@ class UserController extends Controller
             return response()->json(['success' => false, 'message' => 'No puedes eliminar tu propia cuenta.'], 403);
         }
 
-        // Los administradores no se pueden borrar
-        if ($user->hasRole('admin') || $user->is_alpha) {
+        // Los administradores no se pueden borrar (según requerimiento)
+        if ($user->is_alpha || $user->hasAnyRole(['admin', 'alpha_admin'])) {
             return response()->json(['success' => false, 'message' => 'Los administradores no pueden ser eliminados.'], 403);
         }
 
         // Delete avatar if exists
         if ($user->avatar) {
-            \Illuminate\Support\Facades\Storage::disk('public')->delete($user->avatar);
+            $path = public_path($user->avatar);
+            if (file_exists($path)) {
+                unlink($path);
+            }
         }
 
         $user->delete();

@@ -86,6 +86,36 @@
     </div>
 </section>
 
+<!-- ╔══ VIDEO PROMOCIONAL Y DECORACIÓN ═════════════════════════════╗ -->
+<section class="ns-video-section">
+    <div class="container">
+        <div class="ns-section-header" style="margin-bottom: 3rem;">
+            <span class="ns-label"><i class="bi bi-play-circle me-2"></i>Nuestra Esencia en Acción</span>
+            <h2 class="ns-heading">Conoce EcoSkin</h2>
+        </div>
+        
+        <div class="ns-video-showcase">
+            <!-- Imagen Decorativa Izquierda -->
+            <div class="ns-video-decor ns-video-decor--left">
+                <img src="{{ asset('img/productos/decor_balsamos.jpg') }}" alt="Colección de Bálsamos EcoSkin" loading="lazy">
+            </div>
+
+            <!-- Video Central -->
+            <div class="ns-video-wrapper">
+                <video autoplay loop muted playsinline controls class="ns-video">
+                    <source src="{{ asset('videos/videoo.mp4') }}" type="video/mp4">
+                    Tu navegador no soporta la reproducción de video.
+                </video>
+            </div>
+
+            <!-- Imagen Decorativa Derecha -->
+            <div class="ns-video-decor ns-video-decor--right">
+                <img src="{{ asset('img/productos/decor_serums.jpg') }}" alt="Colección de Sérums EcoSkin" loading="lazy">
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- ╔══ VALORES ══════════════════════════════════════════════════╗ -->
 <section class="ns-values">
     <div class="container">
@@ -140,22 +170,17 @@
                         <div class="ns-team-card__avatar ns-team-card__avatar--1">
                             <i class="bi bi-person-fill"></i>
                         </div>
-                        <h5 class="ns-team-card__name">Jesús García</h5>
+                        <h5 class="ns-team-card__name">Jesús Alejandro Pérez Rodríguez</h5>
                         <span class="ns-team-card__role">Fundador &amp; Director</span>
                         <p class="ns-team-card__hint"><i class="bi bi-arrow-repeat me-1"></i> Voltear</p>
                     </div>
                     <div class="ns-team-card__back ns-team-card__back--1">
-                        <h5>Jesús García</h5>
-                        <p>Emprendedor con 8 años en el sector de cosméticos naturales. Lidera la visión estratégica y el crecimiento de EcoSkin en México y Latinoamérica.</p>
+                        <h5>Jesús Alejandro Pérez Rodríguez</h5>
+                        <p>Emprendedor en el sector de cosméticos naturales. Lidera la visión estratégica y el crecimiento de EcoSkin en México.</p>
                         <div class="ns-team-card__tags">
                             <span>Estrategia</span>
                             <span>Liderazgo</span>
                             <span>Innovación</span>
-                        </div>
-                        <div class="ns-team-card__socials">
-                            <a href="#"><i class="bi bi-linkedin"></i></a>
-                            <a href="#"><i class="bi bi-instagram"></i></a>
-                            <a href="#"><i class="bi bi-envelope"></i></a>
                         </div>
                     </div>
                 </div>
@@ -168,22 +193,17 @@
                         <div class="ns-team-card__avatar ns-team-card__avatar--2">
                             <i class="bi bi-person-fill"></i>
                         </div>
-                        <h5 class="ns-team-card__name">María López</h5>
-                        <span class="ns-team-card__role">Química Cosmética</span>
+                        <h5 class="ns-team-card__name">Karen Christal Rodriguez Méndez</h5>
+                        <span class="ns-team-card__role">Desarrollador 3D</span>
                         <p class="ns-team-card__hint"><i class="bi bi-arrow-repeat me-1"></i> Voltear</p>
                     </div>
                     <div class="ns-team-card__back ns-team-card__back--2">
-                        <h5>María López</h5>
-                        <p>Maestra en Química con especialidad en formulación verde. Diseña cada producto asegurando eficacia, seguridad y pureza de ingredientes.</p>
+                        <h5>Karen Christal Rodriguez Méndez</h5>
+                        <p>Diseña cada producto asegurando eficacia, seguridad y pureza de ingredientes.</p>
                         <div class="ns-team-card__tags">
                             <span>Formulación</span>
                             <span>I+D</span>
                             <span>Certificaciones</span>
-                        </div>
-                        <div class="ns-team-card__socials">
-                            <a href="#"><i class="bi bi-linkedin"></i></a>
-                            <a href="#"><i class="bi bi-instagram"></i></a>
-                            <a href="#"><i class="bi bi-envelope"></i></a>
                         </div>
                     </div>
                 </div>
@@ -196,22 +216,17 @@
                         <div class="ns-team-card__avatar ns-team-card__avatar--3">
                             <i class="bi bi-person-fill"></i>
                         </div>
-                        <h5 class="ns-team-card__name">Sofía Herrera</h5>
+                        <h5 class="ns-team-card__name">Obed López Gómez</h5>
                         <span class="ns-team-card__role">Diseño &amp; Branding</span>
                         <p class="ns-team-card__hint"><i class="bi bi-arrow-repeat me-1"></i> Voltear</p>
                     </div>
                     <div class="ns-team-card__back ns-team-card__back--3">
-                        <h5>Sofía Herrera</h5>
-                        <p>Diseñadora gráfica con enfoque en sostenibilidad visual. Construye la identidad de EcoSkin desde el packaging hasta la experiencia digital.</p>
+                        <h5>Obed López Gómez</h5>
+                        <p>Diseñador gráfica con enfoque en sostenibilidad visual. Construye la identidad de EcoSkin desde el packaging hasta la experiencia digital.</p>
                         <div class="ns-team-card__tags">
                             <span>UI/UX</span>
                             <span>Branding</span>
                             <span>Packaging</span>
-                        </div>
-                        <div class="ns-team-card__socials">
-                            <a href="#"><i class="bi bi-linkedin"></i></a>
-                            <a href="#"><i class="bi bi-instagram"></i></a>
-                            <a href="#"><i class="bi bi-envelope"></i></a>
                         </div>
                     </div>
                 </div>
@@ -224,22 +239,40 @@
                         <div class="ns-team-card__avatar ns-team-card__avatar--4">
                             <i class="bi bi-person-fill"></i>
                         </div>
-                        <h5 class="ns-team-card__name">Carlos Mendoza</h5>
+                        <h5 class="ns-team-card__name">Orquidea Alondra Rodriguez Solorzano</h5>
                         <span class="ns-team-card__role">Logística &amp; Ops</span>
                         <p class="ns-team-card__hint"><i class="bi bi-arrow-repeat me-1"></i> Voltear</p>
                     </div>
                     <div class="ns-team-card__back ns-team-card__back--4">
-                        <h5>Carlos Mendoza</h5>
+                        <h5>Orquidea Alondra Rodriguez Solorzano</h5>
                         <p>Experto en cadenas de suministro sostenibles. Garantiza que cada pedido llegue en tiempo y con el menor impacto ambiental posible.</p>
                         <div class="ns-team-card__tags">
                             <span>Supply Chain</span>
                             <span>Sostenibilidad</span>
                             <span>Operaciones</span>
                         </div>
-                        <div class="ns-team-card__socials">
-                            <a href="#"><i class="bi bi-linkedin"></i></a>
-                            <a href="#"><i class="bi bi-instagram"></i></a>
-                            <a href="#"><i class="bi bi-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="ns-team-card">
+                <div class="ns-team-card__inner">
+                    <div class="ns-team-card__front">
+                        <div class="ns-team-card__avatar ns-team-card__avatar--5">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+                        <h5 class="ns-team-card__name">Marbel Dayana Peñate López</h5>
+                        <span class="ns-team-card__role">Relaciones Públicas</span>
+                        <p class="ns-team-card__hint"><i class="bi bi-arrow-repeat me-1"></i> Voltear</p>
+                    </div>
+                    <div class="ns-team-card__back ns-team-card__back--5">
+                        <h5>Marbel Dayana Peñate López</h5>
+                        <p>Especialista en comunicación y alianzas estratégicas. Conecta a EcoSkin con comunidades y medios que comparten nuestros valores.</p>
+                        <div class="ns-team-card__tags">
+                            <span>Comunicación</span>
+                            <span>Relaciones</span>
+                            <span>Sostenibilidad</span>
                         </div>
                     </div>
                 </div>
@@ -248,6 +281,7 @@
         </div>
     </div>
 </section>
+
 
 <!-- ╔══ TIMELINE ═════════════════════════════════════════════════╗ -->
 <section class="ns-timeline">
@@ -265,7 +299,7 @@
                 <div class="ns-tl__card">
                     <span class="ns-tl__year">2019</span>
                     <h4>El inicio</h4>
-                    <p>Jesús formula en casa los primeros bálsamos labiales naturales y los comparte con familiares. La respuesta positiva lo impulsa a dar el salto.</p>
+                    <p>Jesús Alejandro formula en casa los primeros bálsamos labiales naturales y los comparte con familiares. La respuesta positiva lo impulsa a dar el salto.</p>
                 </div>
             </div>
 
@@ -283,7 +317,7 @@
                 <div class="ns-tl__card">
                     <span class="ns-tl__year">2022</span>
                     <h4>El equipo crece</h4>
-                    <p>Se integran María, Sofía y Carlos. Con talento diverso, EcoSkin expande su catálogo a más de 30 productos y certifica sus formulaciones.</p>
+                    <p>Se integran Karen, Obed, Orquidea y Dayana. Con talento diverso, EcoSkin expande su catálogo a más de 30 productos y certifica sus formulaciones.</p>
                 </div>
             </div>
 
@@ -673,15 +707,17 @@
 }
 
 .ns-team-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.5rem 1.75rem;
     perspective: 1000px;
 }
 
 /* Flip card */
 .ns-team-card {
-    height: 360px;
+    flex: 0 1 340px;
+    height: 380px;
     cursor: pointer;
 }
 .ns-team-card__inner {
@@ -728,6 +764,7 @@
 .ns-team-card__back--2 { background: linear-gradient(135deg, #58624A, #3d4f34); }
 .ns-team-card__back--3 { background: linear-gradient(135deg, #7a6b52, #58624A); }
 .ns-team-card__back--4 { background: linear-gradient(135deg, #4a5a3f, #2D2D26); }
+.ns-team-card__back--5 { background: linear-gradient(135deg, #2D2D26, #58624A); }
 
 .ns-team-card__back h5 {
     font-family: 'Cormorant Garamond', serif;
@@ -791,6 +828,7 @@
 .ns-team-card__avatar--2 { background: linear-gradient(135deg, #BA9B72, #8f7451); color: var(--color-cream); }
 .ns-team-card__avatar--3 { background: linear-gradient(135deg, #A2A58D, #6f7260); color: var(--color-cream); }
 .ns-team-card__avatar--4 { background: linear-gradient(135deg, #2D2D26, #4a5a3f); color: var(--color-cream); }
+.ns-team-card__avatar--5 { background: linear-gradient(135deg, #BA9B72, #A2A58D); color: var(--color-cream); }
 
 .ns-team-card__name {
     font-family: 'Cormorant Garamond', serif;
@@ -816,6 +854,65 @@
     color: var(--color-sage);
     margin: 0;
     opacity: 0.7;
+}
+
+/* ── VIDEO SHOWCASE (Decoración Lateral) ───────────────────── */
+.ns-video-section {
+    padding: 1rem 0 6rem;
+    background: var(--color-cream);
+}
+.ns-video-showcase {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.ns-video-decor {
+    flex: 1;
+    display: none; /* Hide on mobile to keep focus on video */
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+.ns-video-decor img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: 4/5;
+    transition: transform 0.5s ease;
+    display: block;
+}
+.ns-video-decor:hover img {
+    transform: scale(1.05); /* Soft zoom */
+}
+@media (min-width: 900px) {
+    .ns-video-decor {
+        display: block;
+    }
+}
+.ns-video-wrapper {
+    flex: 0 0 360px; /* Keep exact size of mobile video */
+    margin: 0 auto;
+    border-radius: 36px; /* Curvas más pronunciadas estilo iPhone */
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.15), 0 0 0 10px rgba(255,255,255,0.6);
+    background: var(--color-charcoal);
+    position: relative;
+    line-height: 0;
+    transition: transform 0.3s ease;
+}
+.ns-video-wrapper:hover {
+    transform: translateY(-10px);
+}
+.ns-video {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    aspect-ratio: 9/16;
 }
 
 /* ── TIMELINE ─────────────────────────────────────────────── */
@@ -1004,13 +1101,23 @@
     .ns-tl__item--right { flex-direction: row !important; }
     .ns-tl__dot { left: 24px; }
     .ns-tl__card { width: calc(100% - 70px); margin-left: auto !important; }
-    .ns-team-card { height: 300px; }
+    .ns-team-card { flex: 1 1 280px; height: 340px; }
 }
 
 @media (max-width: 600px) {
+    .ns-hero { padding: 6rem 0 4rem; } 
     .ns-hero__title { font-size: 2.4rem; }
     .ns-values__grid { grid-template-columns: 1fr; }
-    .ns-cta__btns { flex-direction: column; align-items: center; }
+    .ns-cta__btns { flex-direction: column; align-items: stretch; }
+    .ns-cta__btns .ns-btn { width: 100%; justify-content: center; }
+}
+
+@media (max-width: 480px) {
+    .ns-stats { grid-template-columns: 1fr; gap: 1rem; }
+    .ns-stat-card { padding: 1.25rem; }
+    .ns-stat-card__num { font-size: 2.2rem; }
+    .ns-heading { font-size: 2rem; }
+    .ns-hero__subtitle { font-size: 1.05rem; }
 }
 </style>
 @endpush

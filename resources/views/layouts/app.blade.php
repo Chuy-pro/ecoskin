@@ -46,42 +46,95 @@
             color: var(--color-charcoal);
         }
 
+        .text-charcoal { color: var(--color-charcoal) !important; }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
         /* Navbar */
         .navbar-custom {
             background: var(--color-charcoal);
             box-shadow: 0 2px 16px rgba(45, 45, 38, 0.18);
             padding: 0.85rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
 
         .navbar-brand {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 600;
-            font-size: 1.6rem;
-            letter-spacing: 0.04em;
-            color: var(--color-cream) !important;
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 15px;
+            text-decoration: none;
             transition: all 0.3s ease;
         }
 
         .navbar-brand:hover {
-            color: var(--color-tan) !important;
+            transform: translateY(-1px);
         }
 
-        .navbar-brand-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 8px;
-            background: var(--color-forest);
+        .brand-logo-svg {
+            height: 42px;
+            width: auto;
+            color: var(--color-tan);
+            transition: all 0.4s ease;
+        }
+
+        .navbar-brand:hover .brand-logo-svg {
+            transform: rotate(5deg) scale(1.05);
+            color: var(--color-cream);
+        }
+
+        .navbar-brand-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            font-size: 1.9rem;
+            letter-spacing: 0.05em;
+            color: var(--color-cream);
+        }
+
+        /* Botón Scroll to Top Elegante */
+        #scrollToTop {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--color-charcoal);
+            color: var(--color-tan);
+            border: 1.5px solid var(--color-tan);
+            border-radius: 50% 4px 50% 4px;
             display: flex;
             align-items: center;
             justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
 
-        .navbar-brand-icon i {
-            font-size: 1.3rem;
-            color: var(--color-cream);
+        #scrollToTop.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #scrollToTop:hover {
+            background: var(--color-tan);
+            color: var(--color-charcoal);
+            transform: scale(1.1) rotate(15deg);
+        }
+
+        @media (max-width: 768px) {
+            .brand-logo-svg {
+                height: 35px;
+            }
+            .navbar-brand-text {
+                font-size: 1.5rem;
+            }
         }
 
         .navbar-toggler {
@@ -111,6 +164,23 @@
         .navbar-nav .nav-link:hover {
             color: var(--color-tan) !important;
             background: rgba(186, 155, 114, 0.12);
+        }
+
+        /* Spacing for mobile nav */
+        @media (max-width: 767px) {
+            .navbar-nav {
+                padding: 1rem 0;
+            }
+            .navbar-nav .nav-link {
+                margin: 0.2rem 0;
+            }
+            .navbar-nav .dropdown-menu {
+                border: none;
+                box-shadow: none;
+                background: rgba(186, 155, 114, 0.05);
+                margin-top: 0;
+                padding-left: 1rem;
+            }
         }
 
         /* Carrito de compras */
@@ -276,9 +346,44 @@
             }
 
             .user-dropdown {
-                margin-top: 1rem;
+                margin-top: 0.5rem;
                 width: 100%;
                 justify-content: center;
+                border-radius: 12px;
+                background: rgba(186, 155, 114, 0.1);
+            }
+
+            .navbar-collapse {
+                background: var(--color-charcoal);
+                margin: 0 -1rem;
+                padding: 1rem 1.5rem 2rem;
+                border-bottom-left-radius: 20px;
+                border-bottom-right-radius: 20px;
+                box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+                border-top: 1px solid rgba(230, 234, 221, 0.1);
+            }
+
+            #cartIcon {
+                justify-content: center;
+                padding: 0.8rem !important;
+                margin: 0.5rem auto;
+                background: rgba(186, 155, 114, 0.15);
+                border-radius: 50%;
+                width: 50px;
+                height: 50px;
+            }
+
+            .navbar-nav .nav-link {
+                text-align: center;
+                padding: 0.8rem;
+                margin: 0.2rem 0;
+            }
+
+            .nav-auth-mobile {
+                border: 1.5px solid rgba(186, 155, 114, 0.2);
+                border-radius: 10px;
+                margin-top: 0.5rem !important;
+                background: rgba(186, 155, 114, 0.05);
             }
         }
         /* Grid de Productos Premium */
@@ -583,7 +688,7 @@
 
         @media (max-width: 768px) {
             .footer-premium {
-                padding: 3rem 0 2rem;
+                padding: 4rem 1rem 2rem;
                 text-align: center;
             }
             .footer-brand-title, .footer-heading::after {
@@ -592,16 +697,27 @@
                 transform: translateX(-50%);
             }
             .footer-brand-desc {
-                margin: 0 auto 2rem;
+                margin: 0 auto 2.5rem;
+                font-size: 1rem;
             }
             .social-links {
                 justify-content: center;
+                margin-bottom: 2rem;
             }
             .footer-links a {
                 justify-content: center;
+                padding: 0.5rem 0;
             }
             .footer-contact-item {
                 justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                gap: 0.4rem;
+                margin-bottom: 1.5rem;
+            }
+            .footer-contact-item i {
+                margin-top: 0;
+                font-size: 1.3rem;
             }
         }
     </style>
@@ -645,10 +761,11 @@
         <nav class="navbar navbar-expand-md navbar-custom">
             <div class="container">
                 <a class="navbar-brand" href="{{ url('/') }}">
-                    <div class="navbar-brand-icon">
-                        <i class="bi bi-leaf-fill"></i>
-                    </div>
-                    <span>{{ config('app.name', 'EcoSkin') }}</span>
+                    <svg class="brand-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M52.5 85C52.5 85 82 72 88 47C88 27 75 22 55 35C40 22 22 27 22 47C28 72 52.5 85 52.5 85Z" fill="currentColor"/>
+                        <path d="M42 65C42 65 62 50 62 35C62 25 50 20 40 32C32 20 22 25 22 35C28 50 42 65 42 65Z" fill="currentColor" opacity="0.6" transform="translate(-15, 10) rotate(-25 42 65)"/>
+                    </svg>
+                    <span class="navbar-brand-text">{{ config('app.name', 'EcoSkin') }}</span>
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
                     <span class="navbar-toggler-icon"></span>
@@ -701,7 +818,7 @@
                         <!-- Authentication Links -->
                         @guest
                             @if (Route::has('login'))
-                                <li class="nav-item">
+                                <li class="nav-item @guest nav-auth-mobile @endguest">
                                     <a class="nav-link" href="{{ route('login') }}">
                                         <i class="bi bi-box-arrow-in-right me-1"></i>
                                         {{ __('Login') }}
@@ -710,7 +827,7 @@
                             @endif
 
                             @if (Route::has('register'))
-                                <li class="nav-item">
+                                <li class="nav-item @guest nav-auth-mobile @endguest">
                                     <a class="nav-link" href="{{ route('register') }}">
                                         <i class="bi bi-person-plus me-1"></i>
                                         {{ __('Register') }}
@@ -737,12 +854,12 @@
                                         <i class="bi bi-clock-history"></i>
                                         <span>Mis Pedidos</span>
                                     </a>
-                                    @role('admin')
+                                    @hasanyrole('admin|alpha_admin')
                                     <a class="dropdown-item" href="{{ route('admin.dashboard') }}">
                                         <i class="bi bi-speedometer2"></i>
                                         <span>Panel Admin</span>
                                     </a>
-                                    @endrole
+                                    @endhasanyrole
                                     <div class="dropdown-divider"></div>
                                     <a class="dropdown-item" href="{{ route('logout') }}">
                                         <i class="bi bi-box-arrow-left"></i>
@@ -839,15 +956,15 @@
                         <h5 class="footer-heading">Contacto</h5>
                         <div class="footer-contact-item">
                             <i class="bi bi-geo-alt-fill"></i>
-                            <span>Av. Naturaleza #123, Ciudad de México, CP 01000</span>
+                            <span>Av. Naturaleza #123, Tuxtla Gutiérrez, Chiapas CP 29000</span>
                         </div>
                         <div class="footer-contact-item">
                             <i class="bi bi-telephone-fill"></i>
-                            <span>+52 1 234 567 890</span>
+                            <span>+52 961 267 5436</span>
                         </div>
                         <div class="footer-contact-item">
                             <i class="bi bi-envelope-heart-fill"></i>
-                            <span>hola@ecoskin.com.mx</span>
+                            <span>ecoskin@gmail.com</span>
                         </div>
                     </div>
                 </div>
@@ -855,7 +972,7 @@
                 <div class="footer-bottom">
                     <p>
                         <i class="bi bi-heart-fill text-danger me-2"></i>
-                        © {{ date('Y') }} ecoskin cosmetic
+                        © {{ date('Y') }} EcoSkin cosmetic
                     </p>
                 </div>
             </div>
@@ -1216,6 +1333,20 @@
             `;
             document.head.appendChild(style);
         }
+    </script>
+    <div id="scrollToTop" class="show-on-scroll" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <i class="bi bi-leaf"></i>
+    </div>
+
+    <script>
+        window.onscroll = function() {
+            var btn = document.getElementById("scrollToTop");
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.classList.add("show");
+            } else {
+                btn.classList.remove("show");
+            }
+        };
     </script>
 </body>
 </html>

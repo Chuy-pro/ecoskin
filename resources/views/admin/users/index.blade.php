@@ -25,10 +25,9 @@
             <table class="table table-hover align-middle" id="usersTable">
                 <thead class="bg-light">
                     <tr>
-                        <th>ID</th>
-                        <th>Nombre</th>
-                        <th>Email</th>
-                        <th>Rol</th>
+                        <th class="d-none d-md-table-cell">ID</th>
+                        <th>Nombre / Email</th>
+                        <th class="d-none d-lg-table-cell">Rol</th>
                         <th>Estado</th>
                         <th class="text-end">Acciones</th>
                     </tr>
@@ -93,6 +92,30 @@
                         <label for="edit_email" class="form-label small fw-bold">Email</label>
                         <input type="email" class="form-control" id="edit_email" name="email" required>
                     </div>
+
+                    {{-- Sección de contraseña (visible solo si tiene permiso) --}}
+                    <div id="passwordSection" style="display:none;">
+                        <hr class="my-3">
+                        <p class="small text-muted mb-2"><i class="bi bi-lock me-1"></i> Cambiar contraseña <span class="text-muted">(dejar en blanco para no cambiar)</span></p>
+                        <div class="mb-3">
+                            <label for="edit_password" class="form-label small fw-bold">Nueva Contraseña</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="edit_password" name="password" minlength="8" placeholder="Mínimo 8 caracteres">
+                                <button type="button" class="btn btn-outline-secondary" onclick="togglePasswordVisibility('edit_password', this)">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="edit_password_confirmation" class="form-label small fw-bold">Confirmar Contraseña</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="edit_password_confirmation" name="password_confirmation" minlength="8" placeholder="Repite la contraseña">
+                                <button type="button" class="btn btn-outline-secondary" onclick="togglePasswordVisibility('edit_password_confirmation', this)">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div class="modal-footer bg-light border-0">
                     <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancelar</button>
@@ -140,8 +163,13 @@
         });
     });
 
+    let isLoadingUsers = false;
     function loadUsers() {
+        if (isLoadingUsers) return;
+        isLoadingUsers = true;
+        
         $.get("{{ route('admin.users.data') }}", function (response) {
+            isLoadingUsers = false;
             let html = '';
             if (response.data.length === 0) {
                 html = '<tr><td colspan="6" class="text-center text-muted py-4">No hay usuarios registrados.</td></tr>';
@@ -149,10 +177,13 @@
                 response.data.forEach(user => {
                     html += `
                         <tr>
-                            <td class="text-muted small">${user.id}</td>
-                            <td>${user.name}</td>
-                            <td class="text-muted small">${user.email}</td>
-                            <td>${user.role}</td>
+                            <td class="text-muted small d-none d-md-table-cell">${user.id}</td>
+                            <td>
+                                <div class="fw-bold text-dark">${user.name}</div>
+                                <div class="text-muted small">${user.email}</div>
+                                <div class="d-lg-none mt-1"><span class="badge bg-light text-dark border small">${user.role}</span></div>
+                            </td>
+                            <td class="d-none d-lg-table-cell">${user.role}</td>
                             <td>${user.status}</td>
                             <td class="text-end">${user.actions}</td>
                         </tr>
@@ -169,6 +200,18 @@
                 $('#edit_user_id').val(response.user.id);
                 $('#edit_name').val(response.user.name);
                 $('#edit_email').val(response.user.email);
+
+                // Limpiar campos de contraseña
+                $('#edit_password').val('');
+                $('#edit_password_confirmation').val('');
+
+                // Mostrar u ocultar sección de contraseña según permiso
+                if (response.user.can_change_password) {
+                    $('#passwordSection').show();
+                } else {
+                    $('#passwordSection').hide();
+                }
+
                 $('#editUserModal').modal('show');
             }
         }).fail(function(xhr) {
@@ -225,6 +268,17 @@
                     alert(xhr.responseJSON?.message ?? 'Error al eliminar el usuario.');
                 }
             });
+        }
+    }
+
+    function togglePasswordVisibility(fieldId, btn) {
+        const input = document.getElementById(fieldId);
+        if (input.type === 'password') {
+            input.type = 'text';
+            btn.innerHTML = '<i class="bi bi-eye-slash"></i>';
+        } else {
+            input.type = 'password';
+            btn.innerHTML = '<i class="bi bi-eye"></i>';
         }
     }
 </script>

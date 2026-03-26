@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\ProductImage;
-use Illuminate\Support\Facades\Storage;
+
 
 class Product extends Model
 {
@@ -57,7 +57,7 @@ class Product extends Model
     {
         $urls = [];
         if ($this->image) {
-            $urls[] = asset("storage/" . $this->image);
+            $urls[] = asset($this->image);
         }
         foreach ($this->images as $img) {
             $urls[] = $img->url;
@@ -92,7 +92,7 @@ class Product extends Model
     public function getImageUrlAttribute(): ?string
     {
         if ($this->image) {
-            return asset("storage/" . $this->image);
+            return asset($this->image);
         }
         return null;
     }
@@ -105,7 +105,7 @@ class Product extends Model
     public function hasImage(): bool
     {
         return !empty($this->image) &&
-            Storage::disk("public")->exists($this->image);
+            file_exists(public_path($this->image));
     }
 
     /**

@@ -39,9 +39,9 @@
                             <div class="col-md-4 text-center">
                                 <div class="mb-3">
                                     @if($user->avatar)
-                                        <img src="{{ asset('storage/' . $user->avatar) }}" alt="Avatar"
+                                        <img src="{{ asset($user->avatar) }}" alt="Avatar"
                                              class="rounded-circle shadow-sm mb-3"
-                                             style="width: 150px; height: 150px; object-fit: cover;">
+                                             style="width: 150px; height: 150px; object-fit: cover;" loading="lazy">
                                     @else
                                         <div class="bg-light rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3"
                                              style="width: 150px; height: 150px;">

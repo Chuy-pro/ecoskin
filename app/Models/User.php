@@ -72,7 +72,7 @@ class User extends Authenticatable
     public function getAvatarUrlAttribute(): ?string
     {
         if ($this->avatar) {
-            return asset("storage/" . $this->avatar);
+            return asset($this->avatar);
         }
         return null;
     }
@@ -85,6 +85,6 @@ class User extends Authenticatable
     public function hasAvatar(): bool
     {
         return !empty($this->avatar) &&
-            \Illuminate\Support\Facades\Storage::disk("public")->exists($this->avatar);
+            file_exists(public_path($this->avatar));
     }
 }

@@ -6,7 +6,7 @@ use App\Models\Product;
 use App\Models\Category;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
@@ -56,7 +56,7 @@ class ProductController extends Controller
         $data['category_id'] = $firstCatId;
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('products', 'public');
+            $data['image'] = self::saveImageToPublic($request->file('image'));
         }
 
         $product = Product::create($data);
@@ -65,7 +65,7 @@ class ProductController extends Controller
         // Multiple images
         if ($request->hasFile('images')) {
             foreach ($request->file('images') as $file) {
-                $path = $file->store('products', 'public');
+                $path = self::saveImageToPublic($file);
                 $product->images()->create(['path' => $path]);
             }
         }
@@ -116,9 +116,9 @@ class ProductController extends Controller
 
         if ($request->hasFile('image')) {
             if ($product->image) {
-                Storage::disk('public')->delete($product->image);
+                self::deletePublicImage($product->image);
             }
-            $data['image'] = $request->file('image')->store('products', 'public');
+            $data['image'] = self::saveImageToPublic($request->file('image'));
         }
 
         $product->update($data);
@@ -129,7 +129,7 @@ class ProductController extends Controller
             foreach ($request->delete_images as $imageId) {
                 $img = $product->images()->find($imageId);
                 if ($img) {
-                    Storage::disk('public')->delete($img->path);
+                    self::deletePublicImage($img->path);
                     $img->delete();
                 }
             }
@@ -138,7 +138,7 @@ class ProductController extends Controller
         // Add new multiple images
         if ($request->hasFile('images')) {
             foreach ($request->file('images') as $file) {
-                $path = $file->store('products', 'public');
+                $path = self::saveImageToPublic($file);
                 $product->images()->create(['path' => $path]);
             }
         }
@@ -150,7 +150,7 @@ class ProductController extends Controller
     public function destroy(Product $product)
     {
         if ($product->image) {
-            Storage::disk('public')->delete($product->image);
+            self::deletePublicImage($product->image);
         }
         $product->delete();
 
@@ -164,7 +164,7 @@ class ProductController extends Controller
 
         $data = $products->map(function ($product) {
             $imageHtml = $product->image
-                ? '<img src="' . asset('storage/' . $product->image) . '" alt="" style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;">'
+                ? '<img src="' . asset($product->image) . '" alt="" style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;" loading="lazy">'
                 : '<div class="bg-light d-flex align-items-center justify-content-center" style="width: 50px; height: 50px; border-radius: 8px;"><i class="bi bi-image text-muted"></i></div>';
 
             $stockClass = $product->stock < 5 ? 'danger' : 'info';
@@ -215,5 +215,33 @@ class ProductController extends Controller
         });
 
         return response()->json(['data' => $data]);
+    }
+
+    /**
+     * Save an uploaded image file directly into public/uploads/products/
+     * This avoids the need for `php artisan storage:link` (not available on InfinityFree).
+     *
+     * @return string  relative path stored in DB, e.g. "uploads/products/abc123.jpg"
+     */
+    protected static function saveImageToPublic(\Illuminate\Http\UploadedFile $file): string
+    {
+        $folder = public_path('uploads/products');
+        if (!file_exists($folder)) {
+            mkdir($folder, 0775, true);
+        }
+        $filename = Str::uuid() . '.' . $file->getClientOriginalExtension();
+        $file->move($folder, $filename);
+        return 'uploads/products/' . $filename;
+    }
+
+    /**
+     * Delete an image stored in public/uploads/
+     */
+    protected static function deletePublicImage(string $path): void
+    {
+        $fullPath = public_path($path);
+        if (file_exists($fullPath)) {
+            unlink($fullPath);
+        }
     }
 }

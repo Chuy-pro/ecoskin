@@ -3,7 +3,7 @@
 namespace App\Services;
 
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
+
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -71,21 +71,22 @@ class FileService
             }
             Log::info("FileService: Generated filename: " . $filename);
 
-            // Verificar que el directorio exista
-            $fullPath = storage_path("app/public/" . $uploadDirectory);
-            if (!file_exists($fullPath)) {
-                mkdir($fullPath, 0755, true);
-                Log::info("FileService: Created directory: " . $fullPath);
+            // Crear carpeta en public/uploads/{directory}/ si no existe
+            $fullDir = public_path("uploads/" . $uploadDirectory);
+            if (!file_exists($fullDir)) {
+                mkdir($fullDir, 0775, true);
+                Log::info("FileService: Created directory: " . $fullDir);
             }
 
-            // Almacenar el archivo
-            $path = $file->storeAs($uploadDirectory, $filename, "public");
+            // Mover el archivo directamente a public/uploads/{directory}/
+            $file->move($fullDir, $filename);
+            $path = "uploads/" . $uploadDirectory . "/" . $filename;
             Log::info("FileService: File stored at path: " . $path);
 
             $result = [
                 "success" => true,
                 "path" => $path,
-                "url" => Storage::url($path),
+                "url" => asset($path),
                 "filename" => $filename,
                 "original_name" => $file->getClientOriginalName(),
                 "size" => $file->getSize(),
@@ -140,16 +141,13 @@ class FileService
         string $path,
         ?string $filename = null,
     ) {
-        if (!Storage::disk("public")->exists($path)) {
+        $fullPath = public_path($path);
+        if (!file_exists($fullPath)) {
             throw new \Exception("Archivo no encontrado");
         }
 
         $downloadName = $filename ?? basename($path);
-
-        return response()->download(
-            Storage::disk("public")->path($path),
-            $downloadName,
-        );
+        return response()->download($fullPath, $downloadName);
     }
 
     /**
@@ -161,10 +159,11 @@ class FileService
     public function delete(string $path): bool
     {
         try {
-            if (Storage::disk("public")->exists($path)) {
-                return Storage::disk("public")->delete($path);
+            $fullPath = public_path($path);
+            if (file_exists($fullPath)) {
+                return unlink($fullPath);
             }
-            return true; // Si no existe, consideramos que ya está "eliminado"
+            return true; // Ya eliminado
         } catch (\Exception $e) {
             return false;
         }
@@ -178,7 +177,7 @@ class FileService
      */
     public function exists(string $path): bool
     {
-        return Storage::disk("public")->exists($path);
+        return file_exists(public_path($path));
     }
 
     /**
@@ -189,7 +188,7 @@ class FileService
      */
     public function getUrl(string $path): string
     {
-        return Storage::url($path);
+        return asset($path);
     }
 
     /**
@@ -204,8 +203,7 @@ class FileService
         if (!$this->exists($path)) {
             throw new \Exception("Archivo no encontrado");
         }
-
-        return Storage::disk("public")->size($path);
+        return filesize(public_path($path));
     }
 
     /**
@@ -328,18 +326,16 @@ class FileService
             throw new \Exception("Archivo no encontrado");
         }
 
-        $fullPath = Storage::disk("public")->path($path);
+        $fullPath = public_path($path);
 
         return [
-            "path" => $path,
-            "url" => $this->getUrl($path),
-            "size" => $this->getSize($path),
-            "mime_type" => mime_content_type(
-                Storage::disk("public")->path($path),
-            ),
-            "last_modified" => Storage::disk("public")->lastModified($path),
-            "filename" => basename($path),
-            "extension" => pathinfo($path, PATHINFO_EXTENSION),
+            "path"          => $path,
+            "url"           => $this->getUrl($path),
+            "size"          => $this->getSize($path),
+            "mime_type"     => mime_content_type($fullPath),
+            "last_modified" => filemtime($fullPath),
+            "filename"      => basename($path),
+            "extension"     => pathinfo($path, PATHINFO_EXTENSION),
         ];
     }
 }

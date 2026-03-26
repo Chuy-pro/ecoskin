@@ -39,8 +39,8 @@
                     <tr>
                         <td>
                             @if($product->image)
-                                <img src="{{ asset('storage/' . $product->image) }}" alt=""
-                                     style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;">
+                                <img src="{{ asset($product->image) }}" alt=""
+                                     style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;" loading="lazy">
                             @else
                                 <div class="bg-light d-flex align-items-center justify-content-center"
                                      style="width: 50px; height: 50px; border-radius: 8px;">

@@ -101,7 +101,7 @@ Route::middleware(["auth", "security:auth"])->group(function () {
     Route::get('admin/login', [AdminLogin::class , 'showLoginForm'])->name('admin.login');
     Route::post('admin/login', [AdminLogin::class , 'login']);
 
-    Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['role:admin']], function () {
+    Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => ['role:admin|alpha_admin']], function () {
             Route::get('/dashboard', [AdminDashboard::class , 'index'])->name('dashboard');
 
             // Usuarios
@@ -138,9 +138,11 @@ Route::middleware(["auth", "security:auth"])->group(function () {
             Route::get('/orders', [AdminOrder::class , 'index'])->name('orders.index');
             Route::get('/orders/{order}', [AdminOrder::class , 'show'])->name('orders.show');
             Route::post('/orders/{order}/status', [AdminOrder::class , 'updateStatus'])->name('orders.update-status');
+            Route::post('/orders/bulk-status', [AdminOrder::class, 'bulkStatusUpdate'])->name('orders.bulk-status');
 
             // Carritos Abandonados
             Route::get('/carts/abandoned', [AdminCart::class , 'abandoned'])->name('carts.abandoned');
+            Route::post('/carts/{cart}/remind', [AdminCart::class , 'sendReminder'])->name('carts.remind');
         }
         );
     });

@@ -44,10 +44,29 @@
         }
 
         .sidebar-brand {
-            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            padding: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-brand:hover {
+            opacity: 0.8;
+        }
+
+        .sidebar-logo-svg {
+            height: 32px;
+            width: auto;
+            color: #BA9B72;
+        }
+
+        .sidebar-brand-text {
+            font-size: 1.1rem;
             font-weight: 700;
             color: #BA9B72;
-            text-decoration: none;
+            letter-spacing: 0.02em;
         }
 
         .nav-admin {
@@ -120,17 +139,59 @@
         .bg-info-soft { background: rgba(13, 110, 253, 0.1); color: #0d6efd; }
 
         @media (max-width: 992px) {
-            .sidebar { left: -260px; }
-            .admin-main { margin-left: 0; }
+            .sidebar { 
+                left: -260px; 
+                box-shadow: 10px 0 30px rgba(0,0,0,0.2);
+            }
+            .admin-main { margin-left: 0; padding: 1rem; }
             .sidebar.show { left: 0; }
+            
+            .admin-header {
+                padding: 0.75rem 1rem;
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .sidebar-overlay {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(0,0,0,0.4);
+                backdrop-filter: blur(2px);
+                z-index: 999;
+            }
+            .sidebar-overlay.show { display: block; }
+
+            .sidebar-toggle {
+                display: flex !important;
+                align-items: center;
+                justify-content: center;
+                width: 40px;
+                height: 40px;
+                background: #fff;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                color: var(--admin-primary);
+                font-size: 1.25rem;
+                cursor: pointer;
+            }
         }
+
+        .sidebar-toggle { display: none; }
     </style>
     @stack('styles')
 </head>
 <body>
-    <div class="sidebar">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="sidebar" id="adminSidebar">
         <div class="sidebar-header">
-            <a href="{{ route('admin.dashboard') }}" class="sidebar-brand">EcoSkin Admin</a>
+            <a href="{{ route('admin.dashboard') }}" class="sidebar-brand">
+                <svg class="sidebar-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M52.5 85C52.5 85 82 72 88 47C88 27 75 22 55 35C40 22 22 27 22 47C28 72 52.5 85 52.5 85Z" fill="currentColor"/>
+                    <path d="M42 65C42 65 62 50 62 35C62 25 50 20 40 32C32 20 22 25 22 35C28 50 42 65 42 65Z" fill="currentColor" opacity="0.6" transform="translate(-15, 10) rotate(-25 42 65)"/>
+                </svg>
+                <span class="sidebar-brand-text">EcoSkin Admin</span>
+            </a>
         </div>
         <nav class="nav-admin">
             <a href="{{ route('admin.dashboard') }}" class="nav-admin-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
@@ -166,10 +227,15 @@
 
     <main class="admin-main">
         <div class="admin-header">
-            <h4 class="mb-0">@yield('title', 'Panel de Control')</h4>
-            <div class="user-info d-flex align-items-center gap-3">
-                <span>{{ Auth::user()->name }}</span>
-                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+            <div class="d-flex align-items-center gap-3">
+                <button class="sidebar-toggle" id="toggleSidebar">
+                    <i class="bi bi-list"></i>
+                </button>
+                <h4 class="mb-0">@yield('title', 'Panel de Control')</h4>
+            </div>
+            <div class="user-info d-flex align-items-center gap-2 gap-md-3">
+                <span class="d-none d-sm-inline">{{ Auth::user()->name }}</span>
+                <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 35px; height: 35px; min-width: 35px;">
                     <i class="bi bi-person"></i>
                 </div>
             </div>
@@ -190,7 +256,47 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
+        // InfinityFree 429 Mitigation: Global AJAX setup
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content'),
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            // Limit timeout to prevent hanging connections
+            timeout: 10000,
+            error: function(xhr, status, error) {
+                if (xhr.status === 429) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Demasiadas solicitudes',
+                        text: 'El servidor está procesando muchas solicitudes. Por favor, espera un momento antes de reintentar.',
+                        confirmButtonColor: '#58624A'
+                    });
+                }
+            }
+        });
         document.addEventListener('DOMContentLoaded', function() {
+            // Sidebar Toggle Logic
+            const sidebar = document.getElementById('adminSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            const toggleBtn = document.getElementById('toggleSidebar');
+
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', function() {
+                    sidebar.classList.toggle('show');
+                    overlay.classList.toggle('show');
+                    document.body.style.overflow = sidebar.classList.contains('show') ? 'hidden' : '';
+                });
+            }
+
+            if (overlay) {
+                overlay.addEventListener('click', function() {
+                    sidebar.classList.remove('show');
+                    overlay.classList.remove('show');
+                    document.body.style.overflow = '';
+                });
+            }
+
             const Toast = Swal.mixin({
                 toast: true,
                 position: 'top-end',

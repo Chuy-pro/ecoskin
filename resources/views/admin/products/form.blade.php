@@ -114,7 +114,7 @@
                             <label class="form-label fw-semibold">Imagen Principal (Fija)</label>
                             @if(isset($product) && $product->image)
                                 <div class="mb-2 d-flex align-items-center gap-3">
-                                    <img src="{{ asset('storage/' . $product->image) }}" alt=""
+                                    <img src="{{ asset($product->image) }}" alt=""
                                          style="width: 80px; height: 80px; object-fit:cover; border-radius: 10px;">
                                     <span class="text-muted small">Imagen actual.</span>
                                 </div>

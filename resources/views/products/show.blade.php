@@ -85,8 +85,8 @@
 
                     <div class="mt-auto">
                         <div class="product-actions">
-                            <div class="d-flex align-items-center gap-3 mb-4">
-                                <div class="quantity-controller d-flex align-items-center bg-cream rounded-pill p-1 border border-tan-subtle shadow-sm">
+                            <div class="d-flex flex-column flex-sm-row align-items-center gap-3 mb-4">
+                                <div class="quantity-controller d-flex align-items-center bg-cream rounded-pill p-1 border border-tan-subtle shadow-sm w-100 w-sm-auto">
                                     <button class="btn btn-icon-round" onclick="changeQty(-1)">
                                         <i class="bi bi-dash-lg"></i>
                                     </button>
@@ -97,7 +97,7 @@
                                         <i class="bi bi-plus-lg"></i>
                                     </button>
                                 </div>
-                                <div class="flex-grow-1">
+                                <div class="flex-grow-1 w-100">
                                     <button class="btn btn-tan-premium btn-lg w-100 py-3 rounded-pill fw-bold" 
                                             onclick="addToCartFromDetail({{ $product->id }}, '{{ addslashes($product->name) }}', {{ $product->price }}, '{{ count($allImages) > 0 ? $allImages[0] : '' }}', {{ $product->stock }})">
                                         <i class="bi bi-cart-plus-fill fs-4"></i>
@@ -110,16 +110,16 @@
                             </a>
                         </div>
                         
-                        <div class="trust-badges mt-5 d-flex justify-content-between p-3 bg-cream rounded-4 border border-tan-subtle">
-                            <div class="text-center">
+                        <div class="trust-badges mt-5 d-flex flex-wrap justify-content-center justify-content-md-between gap-3 p-3 bg-cream rounded-4 border border-tan-subtle">
+                            <div class="text-center flex-grow-1">
                                 <i class="bi bi-check-circle-fill text-tan fs-4 d-block mb-1"></i>
                                 <small class="fw-semibold">100% Natural</small>
                             </div>
-                            <div class="text-center border-start border-end px-3">
+                            <div class="text-center flex-grow-1 border-start-md border-end-md px-3 border-sm-none">
                                 <i class="bi bi-truck text-tan fs-4 d-block mb-1"></i>
                                 <small class="fw-semibold">Envío Rápido</small>
                             </div>
-                            <div class="text-center">
+                            <div class="text-center flex-grow-1">
                                 <i class="bi bi-shield-lock-fill text-tan fs-4 d-block mb-1"></i>
                                 <small class="fw-semibold">Pago Seguro</small>
                             </div>
@@ -181,6 +181,15 @@
 .btn-outline-tan { border-color: var(--color-tan); color: var(--color-tan); }
 .btn-outline-tan:hover { background-color: var(--color-tan-light); color: #96784a; }
 .border-tan-subtle { border-color: var(--color-tan-subtle) !important; }
+
+@media (max-width: 767px) {
+    .border-start-md { border-left: none !important; }
+    .border-end-md { border-right: none !important; }
+}
+@media (min-width: 768px) {
+    .border-start-md { border-left: 1px solid var(--color-tan-subtle) !important; }
+    .border-end-md { border-right: 1px solid var(--color-tan-subtle) !important; }
+}
 
 /* Quantity Controller */
 .quantity-controller {

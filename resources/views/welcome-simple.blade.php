@@ -84,22 +84,25 @@
             @endif
         </form>
 
-        <!-- Filtro por categoría debajo del buscador -->
-        <div class="eco-search__hint" style="margin-top: 2rem; margin-bottom: 0.5rem; font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: #58624A; font-weight: 600;">
-            <i class="bi bi-tags-fill me-1"></i> Categorías
-        </div>
-        <div class="eco-cat-filter">
-            <a href="{{ route('welcome') }}{{ $search ? '?search='.$search : '' }}"
-               class="eco-cat-pill {{ !request('category') ? 'active' : '' }}">
-                <i class="bi bi-grid-fill me-1"></i> Todos
+    </div>
+</div>
+
+<!-- Filtro por categoría (no sticky, scrollea con la página) -->
+<div class="container" style="padding-top: 1.5rem; padding-bottom: 0.5rem;">
+    <div class="eco-search__hint" style="margin-bottom: 0.5rem; font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: #58624A; font-weight: 600;">
+        <i class="bi bi-tags-fill me-1"></i> Categorías
+    </div>
+    <div class="eco-cat-filter">
+        <a href="{{ route('welcome') }}{{ $search ? '?search='.$search : '' }}"
+           class="eco-cat-pill {{ !request('category') ? 'active' : '' }}">
+            <i class="bi bi-grid-fill me-1"></i> Todos
+        </a>
+        @foreach($globalCategories ?? [] as $category)
+            <a href="{{ route('welcome') }}?category={{ $category->slug }}{{ $search ? '&search='.$search : '' }}"
+               class="eco-cat-pill {{ request('category') === $category->slug ? 'active' : '' }}">
+                <i class="bi {{ $category->getIcon() }} me-1"></i> {{ $category->name }}
             </a>
-            @foreach($globalCategories ?? [] as $category)
-                <a href="{{ route('welcome') }}?category={{ $category->slug }}{{ $search ? '&search='.$search : '' }}"
-                   class="eco-cat-pill {{ request('category') === $category->slug ? 'active' : '' }}">
-                    <i class="bi {{ $category->getIcon() }} me-1"></i> {{ $category->name }}
-                </a>
-            @endforeach
-        </div>
+        @endforeach
     </div>
 </div>
 
@@ -336,8 +339,7 @@
 
                             <div class="eco-card__footer">
                                 <div class="eco-card__price-row">
-                                    <div class="d-flex flex-column">
-                                        <span class="eco-card__price-old" style="font-size: 0.75rem; opacity: 0.6; text-decoration: line-through;">${{ number_format($product->price * 1.15, 2) }}</span>
+                                    <div class="d-flex align-items-center">
                                         <span class="eco-card__price">${{ number_format($product->price, 2) }}</span>
                                     </div>
                                     <div class="text-end">
@@ -581,7 +583,7 @@
     padding: 1.5rem 0 1rem;
     box-shadow: 0 4px 20px rgba(45,45,38,0.08);
     position: sticky;
-    top: 0;
+    top: 76px;
     z-index: 800;
 }
 
@@ -977,14 +979,74 @@
 /* ── RESPONSIVE ───────────────────────────────────────────── */
 @media (max-width: 768px) {
     .eco-hero { padding: 3.5rem 0 3rem; }
-    .eco-hero__title { font-size: 2.4rem; }
-    .eco-stats { gap: 0.5rem 1.25rem; }
+    .eco-hero__title { font-size: 2.2rem; }
+    
+    /* Stats Bar - 2 columns for better alignment */
+    .eco-stats { 
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem 0.5rem; 
+        justify-items: start;
+    }
+    .eco-stat {
+        justify-content: flex-start;
+    }
     .eco-stat-divider { display: none; }
-    .eco-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
-    .eco-card__img-wrap { height: 180px; }
+    
+    /* Search Bar */
+    .eco-search { 
+        padding: 0.2rem 0.3rem 0.2rem 0.8rem; 
+    }
+    .eco-search__btn {
+        padding: 0.5rem 0.9rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Promociones y Teaser */
+    .eco-teaser-card {
+        padding: 2rem 1.5rem;
+        border-radius: 20px;
+        text-align: center;
+    }
+    .eco-teaser__title {
+        font-size: 2rem;
+    }
+    
+    /* Grid de productos: 1 columna en móviles pequeños para mayor impacto visual */
+    .eco-grid { 
+        grid-template-columns: 1fr; 
+        gap: 1.5rem; 
+        padding: 0 0.5rem;
+    }
+    
+    .eco-card__img-wrap { height: 260px; } /* Imagen más grande al ser 1 columna */
+    
     .eco-team-grid { grid-template-columns: 1fr; }
-    .eco-cat-filter { gap: 0.4rem; }
-    .eco-cat-pill { font-size: 0.78rem; padding: 0.4rem 0.9rem; }
+    
+    /* Filtros: mejores objetivos táctiles */
+    .eco-cat-filter { 
+        gap: 0.6rem; 
+        flex-wrap: nowrap; 
+        overflow-x: auto; 
+        justify-content: flex-start;
+        padding-bottom: 1rem;
+        -webkit-overflow-scrolling: touch;
+    }
+    .eco-cat-pill { 
+        font-size: 0.85rem; 
+        padding: 0.6rem 1.2rem; 
+        flex-shrink: 0;
+    }
+
+    /* Sección de características */
+    .eco-features { padding: 3rem 0; }
+    .eco-features__grid { gap: 1.5rem; }
+}
+
+/* Soporte para tablets (2 columnas) */
+@media (min-width: 481px) and (max-width: 768px) {
+    .eco-grid { grid-template-columns: repeat(2, 1fr); }
+    .eco-card__img-wrap { height: 200px; }
 }
 </style>
 @endpush

@@ -22,7 +22,7 @@ class LoginController extends Controller
 
         if (Auth::attempt($credentials + ['is_active' => true])) {
             $user = Auth::user();
-            if ($user->hasRole('admin')) {
+            if ($user->hasAnyRole(['admin', 'alpha_admin'])) {
                 $request->session()->regenerate();
                 return redirect()->intended(route('admin.dashboard'));
             }

@@ -129,10 +129,7 @@
         display: block;
     }
 
-    .pagination {
-        margin-top: 2rem;
-        justify-content: center;
-    }
+
 </style>
 
 <div class="orders-page">
@@ -204,8 +201,8 @@
                         </tbody>
                     </table>
                 </div>
-                <div class="p-3">
-                    {{ $orders->links() }}
+                <div class="px-3 pb-3">
+                    {{ $orders->links('vendor.pagination.custom') }}
                 </div>
             @else
                 <div class="empty-orders">

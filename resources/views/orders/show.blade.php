@@ -206,7 +206,7 @@
                         @foreach($order->items as $item)
                             <div class="order-item">
                                 @if($item->product && $item->product->images->count() > 0)
-                                    <img src="{{ asset('storage/' . $item->product->images->first()->path) }}" class="order-item-img">
+                                    <img src="{{ $item->product->images->first()->url }}" class="order-item-img">
                                 @else
                                     <div class="bg-light d-flex align-items-center justify-content-center" style="width:70px; height:70px; border-radius:10px;">
                                         <i class="bi bi-image text-muted"></i>
